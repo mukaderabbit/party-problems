@@ -1,0 +1,34 @@
+[
+  {
+    "id": "human",
+    "name": "人間",
+    "tags": [
+      "human"
+    ],
+    "generationWeight": 70
+  },
+  {
+    "id": "elf",
+    "name": "エルフ",
+    "tags": [
+      "demihuman"
+    ],
+    "generationWeight": 10
+  },
+  {
+    "id": "dwarf",
+    "name": "ドワーフ",
+    "tags": [
+      "demihuman"
+    ],
+    "generationWeight": 10
+  },
+  {
+    "id": "beastfolk",
+    "name": "獣人",
+    "tags": [
+      "demihuman"
+    ],
+    "generationWeight": 10
+  }
+]

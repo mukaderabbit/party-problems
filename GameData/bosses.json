@@ -1,0 +1,194 @@
+[
+  {
+    "id": "boss_stage_1",
+    "name": "山賊王",
+    "kind": "enemy",
+    "evaluation": {
+      "parameter": "strength",
+      "aggregation": "sum",
+      "target": 85
+    },
+    "shortfallDamage": {
+      "type": "missing_target_flat",
+      "target": "all_party",
+      "perPoint": 1,
+      "rounding": "floor"
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "stage_clear": 1
+      },
+      "baseCost": {
+        "hp_all": 18
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "撤退",
+      "effects": {}
+    },
+    "retreat": {
+      "damageType": "max_hp_ratio_plus_flat",
+      "value": 0.2,
+      "flat": 10,
+      "rounding": "floor",
+      "goldRetainedRatio": 0.1,
+      "goldRounding": "floor"
+    }
+  },
+  {
+    "id": "boss_stage_2",
+    "name": "沼地の大魔獣",
+    "kind": "enemy",
+    "evaluation": {
+      "parameter": "vitality",
+      "aggregation": "sum",
+      "target": 105
+    },
+    "shortfallDamage": {
+      "type": "missing_target_flat",
+      "target": "all_party",
+      "perPoint": 1,
+      "rounding": "floor"
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "stage_clear": 1
+      },
+      "baseCost": {
+        "hp_all": 22
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "撤退",
+      "effects": {}
+    },
+    "retreat": {
+      "damageType": "max_hp_ratio_plus_flat",
+      "value": 0.2,
+      "flat": 10,
+      "rounding": "floor",
+      "goldRetainedRatio": 0.1,
+      "goldRounding": "floor"
+    }
+  },
+  {
+    "id": "boss_stage_3",
+    "name": "魔王",
+    "kind": "enemy",
+    "evaluation": {
+      "parameter": "spirit",
+      "aggregation": "sum",
+      "target": 125
+    },
+    "shortfallDamage": {
+      "type": "missing_target_flat",
+      "target": "all_party",
+      "perPoint": 1,
+      "rounding": "floor"
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "stage_clear": 1
+      },
+      "baseCost": {
+        "hp_all": 28
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "撤退",
+      "effects": {}
+    },
+    "retreat": {
+      "damageType": "max_hp_ratio_plus_flat",
+      "value": 0.2,
+      "flat": 10,
+      "rounding": "floor",
+      "goldRetainedRatio": 0.1,
+      "goldRounding": "floor"
+    }
+  },
+  {
+    "id": "boss_stage_4",
+    "name": "魔王の真なる姿",
+    "kind": "enemy",
+    "minStage": 4,
+    "evaluation": {
+      "parameter": "spirit",
+      "aggregation": "sum",
+      "target": 145
+    },
+    "shortfallDamage": {
+      "type": "missing_target_flat",
+      "target": "all_party",
+      "perPoint": 1,
+      "rounding": "floor"
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "stage_clear": 1
+      },
+      "baseCost": {
+        "hp_all": 32
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "撤退",
+      "effects": {}
+    },
+    "retreat": {
+      "damageType": "max_hp_ratio_plus_flat",
+      "value": 0.2,
+      "flat": 10,
+      "rounding": "floor",
+      "goldRetainedRatio": 0.1,
+      "goldRounding": "floor"
+    }
+  },
+  {
+    "id": "boss_stage_5",
+    "name": "世界を操る黒幕",
+    "kind": "enemy",
+    "minStage": 5,
+    "evaluation": {
+      "parameter": "spirit",
+      "aggregation": "sum",
+      "target": 145
+    },
+    "shortfallDamage": {
+      "type": "missing_target_flat",
+      "target": "all_party",
+      "perPoint": 1,
+      "rounding": "floor"
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "game_clear": 1
+      },
+      "baseCost": {
+        "hp_all": 32
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "撤退",
+      "effects": {}
+    },
+    "retreat": {
+      "damageType": "max_hp_ratio_plus_flat",
+      "value": 0.2,
+      "flat": 10,
+      "rounding": "floor",
+      "goldRetainedRatio": 0.1,
+      "goldRounding": "floor"
+    }
+  }
+]

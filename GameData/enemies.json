@@ -1,0 +1,497 @@
+[
+  {
+    "id": "slime",
+    "name": "スライム",
+    "kind": "enemy",
+    "retreatHpDamage": 3,
+    "evaluation": {
+      "parameter": "strength",
+      "aggregation": "sum",
+      "target": 35
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "gold": 20
+      },
+      "baseCost": {
+        "hp_all": 4
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "逃げる",
+      "effects": {
+        "gold": -2
+      }
+    }
+  },
+  {
+    "id": "bandits",
+    "name": "盗賊団",
+    "kind": "enemy",
+    "retreatHpDamage": 6,
+    "evaluation": {
+      "parameter": "dexterity",
+      "aggregation": "max",
+      "target": 18
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "gold": 45,
+        "base_parameter_all": {
+          "dexterity": 1
+        },
+        "perCharacterRoll": { "chance": 0.6666666667 }
+      },
+      "baseCost": {
+        "hp_all": 7
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "逃げる",
+      "effects": {
+        "gold": -8
+      }
+    }
+  },
+  {
+    "id": "ogre",
+    "name": "オーガ",
+    "kind": "enemy",
+    "retreatHpDamage": 12,
+    "evaluation": {
+      "parameter": "strength",
+      "aggregation": "sum",
+      "target": 60
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "gold": 60,
+        "base_parameter_all": {
+          "strength": 1
+        },
+        "perCharacterRoll": { "chance": 0.6666666667 }
+      },
+      "baseCost": {
+        "hp_all": 9
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "逃げる",
+      "effects": {
+        "gold": -10
+      }
+    }
+  },
+  {
+    "id": "wraith",
+    "name": "亡霊",
+    "kind": "enemy",
+    "retreatHpDamage": 8,
+    "evaluation": {
+      "parameter": "spirit",
+      "aggregation": "min",
+      "target": 10
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "gold": 55,
+        "base_parameter_all": {
+          "spirit": 1
+        },
+        "perCharacterRoll": { "chance": 0.6666666667 }
+      },
+      "baseCost": {
+        "hp_all": 8
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "逃げる",
+      "effects": {
+        "base_parameter_all": {
+          "spirit": -1
+        }
+      }
+    }
+  },
+  {
+    "id": "assassin",
+    "name": "暗殺者",
+    "kind": "enemy",
+    "retreatHpDamage": 10,
+    "evaluation": {
+      "parameter": "dexterity",
+      "aggregation": "max",
+      "target": 24
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "gold": 70
+      },
+      "baseCost": {
+        "hp_weakest": 18
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "逃げる",
+      "effects": {
+        "gold": -15
+      }
+    }
+  },
+  {
+    "id": "warlock",
+    "name": "邪術師",
+    "kind": "enemy",
+    "retreatHpDamage": 12,
+    "evaluation": {
+      "parameter": "intelligence",
+      "aggregation": "sum",
+      "target": 55
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "gold": 80,
+        "base_parameter_all": {
+          "intelligence": 1
+        },
+        "perCharacterRoll": { "chance": 0.6666666667 }
+      },
+      "baseCost": {
+        "hp_all": 11
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "逃げる",
+      "effects": {
+        "base_parameter_all": {
+          "spirit": -1
+        }
+      }
+    }
+  },
+  {
+    "id": "dire_wolves",
+    "name": "飢えた狼の群れ",
+    "kind": "enemy",
+    "retreatHpDamage": 6,
+    "evaluation": {
+      "parameter": "vitality",
+      "aggregation": "min",
+      "target": 11
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "gold": 35,
+        "base_parameter_all": {
+          "vitality": 1
+        },
+        "perCharacterRoll": { "chance": 0.6666666667 }
+      },
+      "baseCost": {
+        "hp_all": 6
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "逃げる",
+      "effects": {
+        "gold": -4
+      }
+    }
+  },
+  {
+    "id": "goblin_archers",
+    "name": "ゴブリン弓兵隊",
+    "kind": "enemy",
+    "retreatHpDamage": 8,
+    "evaluation": {
+      "parameter": "dexterity",
+      "aggregation": "sum",
+      "target": 50
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "gold": 50,
+        "base_parameter_all": {
+          "dexterity": 1
+        },
+        "perCharacterRoll": { "chance": 0.6666666667 }
+      },
+      "baseCost": {
+        "hp_all": 8
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "逃げる",
+      "effects": {
+        "hp_weakest": -4
+      }
+    }
+  },
+  {
+    "id": "armored_troll",
+    "name": "装甲トロル",
+    "kind": "enemy",
+    "retreatHpDamage": 14,
+    "evaluation": {
+      "parameter": "strength",
+      "aggregation": "max",
+      "target": 25
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "gold": 75,
+        "base_parameter_all": {
+          "strength": 1
+        },
+        "perCharacterRoll": { "chance": 0.6666666667 }
+      },
+      "baseCost": {
+        "hp_all": 10
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "逃げる",
+      "effects": {
+        "gold": -12
+      }
+    }
+  },
+  {
+    "id": "mimic",
+    "name": "ミミック",
+    "kind": "enemy",
+    "retreatHpDamage": 10,
+    "evaluation": {
+      "parameter": "intelligence",
+      "aggregation": "max",
+      "target": 21
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "gold": 90
+      },
+      "baseCost": {
+        "hp_all": 12
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "逃げる",
+      "effects": {
+        "gold": -6
+      }
+    }
+  },
+  {
+    "id": "siren",
+    "name": "歌う魔物",
+    "kind": "enemy",
+    "retreatHpDamage": 12,
+    "evaluation": {
+      "parameter": "spirit",
+      "aggregation": "sum",
+      "target": 60
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "gold": 65,
+        "base_parameter_all": {
+          "charisma": 1
+        },
+        "perCharacterRoll": { "chance": 0.6666666667 }
+      },
+      "baseCost": {
+        "hp_all": 9
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "逃げる",
+      "effects": {
+        "base_parameter_all": {
+          "spirit": -1
+        }
+      }
+    }
+  },
+  {
+    "id": "duelist",
+    "name": "流浪の決闘者",
+    "kind": "enemy",
+    "retreatHpDamage": 8,
+    "evaluation": {
+      "parameter": "strength",
+      "aggregation": "max",
+      "target": 23
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "gold": 55,
+        "base_parameter_all": {
+          "strength": 1
+        },
+        "perCharacterRoll": { "chance": 0.6666666667 }
+      },
+      "baseCost": {
+        "hp_strongest": 15
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "逃げる",
+      "effects": {
+        "base_parameter_all": {
+          "charisma": -1
+        }
+      }
+    }
+  },
+  {
+    "id": "living_armor",
+    "name": "動く鎧",
+    "kind": "enemy",
+    "retreatHpDamage": 15,
+    "evaluation": {
+      "parameter": "intelligence",
+      "aggregation": "sum",
+      "target": 65
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "gold": 80,
+        "base_parameter_all": {
+          "intelligence": 1
+        },
+        "perCharacterRoll": { "chance": 0.6666666667 }
+      },
+      "baseCost": {
+        "hp_all": 12
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "逃げる",
+      "effects": {
+        "gold": -10
+      }
+    }
+  },
+  {
+    "id": "plague_swarm",
+    "name": "疫病虫の群れ",
+    "kind": "enemy",
+    "retreatHpDamage": 11,
+    "evaluation": {
+      "parameter": "vitality",
+      "aggregation": "min",
+      "target": 13
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "gold": 70,
+        "base_parameter_all": {
+          "vitality": 1
+        },
+        "perCharacterRoll": { "chance": 0.6666666667 }
+      },
+      "baseCost": {
+        "hp_all": 11
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "逃げる",
+      "effects": {
+        "base_parameter_all": {
+          "vitality": -1
+        }
+      }
+    }
+  },
+  {
+    "id": "cultists",
+    "name": "邪教徒集団",
+    "kind": "enemy",
+    "retreatHpDamage": 14,
+    "evaluation": {
+      "parameter": "spirit",
+      "aggregation": "count_at_least",
+      "threshold": 14,
+      "target": 3
+    },
+    "accept": {
+      "label": "戦う",
+      "reward": {
+        "gold": 85,
+        "base_parameter_all": {
+          "spirit": 1
+        },
+        "perCharacterRoll": { "chance": 0.6666666667 }
+      },
+      "baseCost": {
+        "hp_all": 13
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "逃げる",
+      "effects": {
+        "gold": -8,
+        "base_parameter_all": {
+          "charisma": -1
+        }
+      }
+    }
+  },
+  {
+    "id": "formidable_foe",
+    "name": "強敵",
+    "kind": "enemy",
+    "minStage": 5,
+    "retreatHpDamage": 18,
+    "description": "圧倒的な力を持つ敵が、逃げ場を塞いでいる。",
+    "targetSelector": { "type": "lowest_parameter", "parameter": "strength" },
+    "evaluation": { "parameter": "strength", "aggregation": "sum", "target": 95 },
+    "accept": {
+      "label": "戦う",
+      "reward": { "gold": 300 },
+      "baseCost": { "hp_all": 32 },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "逃げる",
+      "effects": { "gold": -18 },
+      "targetEffects": [
+        {
+          "target": { "type": "target_character" },
+          "traitChanges": [
+            { "type": "add", "traitId": "cowardly" }
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,97 @@
+[
+  {
+    "id": "stage_1",
+    "stageNumber": 1,
+    "name": "辺境街道",
+    "characterRoll": {
+      "diceCount": 2,
+      "diceSides": 6,
+      "flatBonus": 3
+    },
+    "initialCandidateCount": 15,
+    "partyLimit": 5,
+    "encounterCount": 30,
+    "encounterWeights": {
+      "enemy": 0.4,
+      "event": 0.5,
+      "recruit": 0.1
+    },
+    "bossId": "boss_stage_1"
+  },
+  {
+    "id": "stage_2",
+    "stageNumber": 2,
+    "name": "荒野",
+    "characterRoll": {
+      "diceCount": 3,
+      "diceSides": 6,
+      "flatBonus": 2
+    },
+    "initialCandidateCount": 15,
+    "partyLimit": 5,
+    "encounterCount": 35,
+    "encounterWeights": {
+      "enemy": 0.45,
+      "event": 0.45,
+      "recruit": 0.1
+    },
+    "bossId": "boss_stage_2"
+  },
+  {
+    "id": "stage_3",
+    "stageNumber": 3,
+    "name": "魔境",
+    "characterRoll": {
+      "diceCount": 2,
+      "diceSides": 6,
+      "flatBonus": 6
+    },
+    "initialCandidateCount": 15,
+    "partyLimit": 5,
+    "encounterCount": 40,
+    "encounterWeights": {
+      "enemy": 0.5,
+      "event": 0.4,
+      "recruit": 0.1
+    },
+    "bossId": "boss_stage_3"
+  },
+  {
+    "id": "stage_4",
+    "stageNumber": 4,
+    "name": "終末領域",
+    "characterRoll": {
+      "diceCount": 3,
+      "diceSides": 6,
+      "flatBonus": 6
+    },
+    "initialCandidateCount": 15,
+    "partyLimit": 5,
+    "encounterCount": 45,
+    "encounterWeights": {
+      "enemy": 0.5,
+      "event": 0.4,
+      "recruit": 0.1
+    },
+    "bossId": "boss_stage_4"
+  },
+  {
+    "id": "stage_5",
+    "stageNumber": 5,
+    "name": "人格の境界",
+    "characterRoll": {
+      "diceCount": 3,
+      "diceSides": 6,
+      "flatBonus": 6
+    },
+    "initialCandidateCount": 15,
+    "partyLimit": 5,
+    "encounterCount": 45,
+    "encounterWeights": {
+      "enemy": 0.5,
+      "event": 0.4,
+      "recruit": 0.1
+    },
+    "bossId": "boss_stage_5"
+  }
+]

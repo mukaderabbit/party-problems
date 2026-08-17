@@ -1,0 +1,776 @@
+[
+    {
+        "id":  "enemy_goblin",
+        "sourceType":  "enemy",
+        "sourceIndex":  1,
+        "sourceLabel":  "Goblin",
+        "path":  "assets/encounters/enemy/01-goblin.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "goblin_archers"
+                         ],
+        "sourceRect":  {
+                           "x":  8,
+                           "y":  45,
+                           "width":  143,
+                           "height":  213
+                       }
+    },
+    {
+        "id":  "enemy_wolf",
+        "sourceType":  "enemy",
+        "sourceIndex":  2,
+        "sourceLabel":  "Wolf",
+        "path":  "assets/encounters/enemy/02-wolf.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "dire_wolves"
+                         ],
+        "sourceRect":  {
+                           "x":  153,
+                           "y":  45,
+                           "width":  136,
+                           "height":  213
+                       }
+    },
+    {
+        "id":  "enemy_skeleton",
+        "sourceType":  "enemy",
+        "sourceIndex":  3,
+        "sourceLabel":  "Skeleton",
+        "path":  "assets/encounters/enemy/03-skeleton.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "cultists"
+                         ],
+        "sourceRect":  {
+                           "x":  291,
+                           "y":  45,
+                           "width":  139,
+                           "height":  213
+                       }
+    },
+    {
+        "id":  "enemy_bandit",
+        "sourceType":  "enemy",
+        "sourceIndex":  4,
+        "sourceLabel":  "Bandit",
+        "path":  "assets/encounters/enemy/04-bandit.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "bandits",
+                             "assassin",
+                             "boss_stage_1"
+                         ],
+        "sourceRect":  {
+                           "x":  431,
+                           "y":  45,
+                           "width":  132,
+                           "height":  213
+                       }
+    },
+    {
+        "id":  "enemy_orc",
+        "sourceType":  "enemy",
+        "sourceIndex":  5,
+        "sourceLabel":  "Orc",
+        "path":  "assets/encounters/enemy/05-orc.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "ogre"
+                         ],
+        "sourceRect":  {
+                           "x":  565,
+                           "y":  45,
+                           "width":  150,
+                           "height":  213
+                       }
+    },
+    {
+        "id":  "enemy_giant_insect",
+        "sourceType":  "enemy",
+        "sourceIndex":  6,
+        "sourceLabel":  "Giant Insect",
+        "path":  "assets/encounters/enemy/06-giant_insect.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "plague_swarm"
+                         ],
+        "sourceRect":  {
+                           "x":  8,
+                           "y":  285,
+                           "width":  143,
+                           "height":  181
+                       }
+    },
+    {
+        "id":  "enemy_slime",
+        "sourceType":  "enemy",
+        "sourceIndex":  7,
+        "sourceLabel":  "Slime",
+        "path":  "assets/encounters/enemy/07-slime.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "slime"
+                         ],
+        "sourceRect":  {
+                           "x":  153,
+                           "y":  285,
+                           "width":  136,
+                           "height":  181
+                       }
+    },
+    {
+        "id":  "enemy_harpy",
+        "sourceType":  "enemy",
+        "sourceIndex":  8,
+        "sourceLabel":  "Harpy",
+        "path":  "assets/encounters/enemy/08-harpy.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "siren"
+                         ],
+        "sourceRect":  {
+                           "x":  291,
+                           "y":  285,
+                           "width":  139,
+                           "height":  181
+                       }
+    },
+    {
+        "id":  "enemy_dark_mage",
+        "sourceType":  "enemy",
+        "sourceIndex":  9,
+        "sourceLabel":  "Dark Mage",
+        "path":  "assets/encounters/enemy/09-dark_mage.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "warlock"
+                         ],
+        "sourceRect":  {
+                           "x":  431,
+                           "y":  285,
+                           "width":  132,
+                           "height":  181
+                       }
+    },
+    {
+        "id":  "enemy_minotaur",
+        "sourceType":  "enemy",
+        "sourceIndex":  10,
+        "sourceLabel":  "Minotaur",
+        "path":  "assets/encounters/enemy/10-minotaur.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "boss_stage_2"
+                         ],
+        "sourceRect":  {
+                           "x":  565,
+                           "y":  285,
+                           "width":  150,
+                           "height":  181
+                       }
+    },
+    {
+        "id":  "enemy_dark_knight",
+        "sourceType":  "enemy",
+        "sourceIndex":  11,
+        "sourceLabel":  "Dark Knight",
+        "path":  "assets/encounters/enemy/11-dark_knight.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "duelist"
+                         ],
+        "sourceRect":  {
+                           "x":  8,
+                           "y":  492,
+                           "width":  143,
+                           "height":  208
+                       }
+    },
+    {
+        "id":  "enemy_stone_golem",
+        "sourceType":  "enemy",
+        "sourceIndex":  12,
+        "sourceLabel":  "Stone Golem",
+        "path":  "assets/encounters/enemy/12-stone_golem.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "armored_troll",
+                             "living_armor"
+                         ],
+        "sourceRect":  {
+                           "x":  153,
+                           "y":  492,
+                           "width":  136,
+                           "height":  208
+                       }
+    },
+    {
+        "id":  "enemy_mimic",
+        "sourceType":  "enemy",
+        "sourceIndex":  13,
+        "sourceLabel":  "Mimic",
+        "path":  "assets/encounters/enemy/13-mimic.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "mimic"
+                         ],
+        "sourceRect":  {
+                           "x":  291,
+                           "y":  492,
+                           "width":  139,
+                           "height":  208
+                       }
+    },
+    {
+        "id":  "enemy_ghost",
+        "sourceType":  "enemy",
+        "sourceIndex":  14,
+        "sourceLabel":  "Ghost",
+        "path":  "assets/encounters/enemy/14-ghost.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "wraith"
+                         ],
+        "sourceRect":  {
+                           "x":  431,
+                           "y":  492,
+                           "width":  132,
+                           "height":  208
+                       }
+    },
+    {
+        "id":  "enemy_dragon",
+        "sourceType":  "enemy",
+        "sourceIndex":  15,
+        "sourceLabel":  "Dragon",
+        "path":  "assets/encounters/enemy/15-dragon.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "boss_stage_3"
+                         ],
+        "sourceRect":  {
+                           "x":  565,
+                           "y":  492,
+                           "width":  150,
+                           "height":  208
+                       }
+    },
+    {
+        "id":  "event_traveling_merchant",
+        "sourceType":  "event",
+        "sourceIndex":  1,
+        "sourceLabel":  "Traveling Merchant",
+        "path":  "assets/encounters/event/01-traveling_merchant.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "crowded_market",
+                             "roadside_inn"
+                         ],
+        "sourceRect":  {
+                           "x":  726,
+                           "y":  46,
+                           "width":  128,
+                           "height":  117
+                       }
+    },
+    {
+        "id":  "event_roadside_treasure",
+        "sourceType":  "event",
+        "sourceIndex":  2,
+        "sourceLabel":  "Roadside Treasure",
+        "path":  "assets/encounters/event/02-roadside_treasure.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "locked_chest"
+                         ],
+        "sourceRect":  {
+                           "x":  858,
+                           "y":  46,
+                           "width":  127,
+                           "height":  117
+                       }
+    },
+    {
+        "id":  "event_fallen_adventurer",
+        "sourceType":  "event",
+        "sourceIndex":  3,
+        "sourceLabel":  "Fallen Adventurer",
+        "path":  "assets/encounters/event/03-fallen_adventurer.png",
+        "provisional":  true,
+        "encounterIds":  [
+
+                         ],
+        "sourceRect":  {
+                           "x":  988,
+                           "y":  46,
+                           "width":  129,
+                           "height":  117
+                       }
+    },
+    {
+        "id":  "event_temple_prayer",
+        "sourceType":  "event",
+        "sourceIndex":  4,
+        "sourceLabel":  "Temple Prayer",
+        "path":  "assets/encounters/event/04-temple_prayer.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "ancient_shrine",
+                             "pilgrims"
+                         ],
+        "sourceRect":  {
+                           "x":  1120,
+                           "y":  46,
+                           "width":  132,
+                           "height":  117
+                       }
+    },
+    {
+        "id":  "event_imprisoned_villager",
+        "sourceType":  "event",
+        "sourceIndex":  5,
+        "sourceLabel":  "Imprisoned Villager",
+        "path":  "assets/encounters/event/05-imprisoned_villager.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "village_dispute"
+                         ],
+        "sourceRect":  {
+                           "x":  1255,
+                           "y":  46,
+                           "width":  138,
+                           "height":  117
+                       }
+    },
+    {
+        "id":  "event_ancient_ruins",
+        "sourceType":  "event",
+        "sourceIndex":  6,
+        "sourceLabel":  "Ancient Ruins",
+        "path":  "assets/encounters/event/06-ancient_ruins.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "boulder_slope"
+                         ],
+        "sourceRect":  {
+                           "x":  1396,
+                           "y":  46,
+                           "width":  133,
+                           "height":  117
+                       }
+    },
+    {
+        "id":  "event_magic_spring",
+        "sourceType":  "event",
+        "sourceIndex":  7,
+        "sourceLabel":  "Magic Spring",
+        "path":  "assets/encounters/event/07-magic_spring.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "poison_marsh"
+                         ],
+        "sourceRect":  {
+                           "x":  726,
+                           "y":  188,
+                           "width":  128,
+                           "height":  121
+                       }
+    },
+    {
+        "id":  "event_abandoned_camp",
+        "sourceType":  "event",
+        "sourceIndex":  8,
+        "sourceLabel":  "Abandoned Camp",
+        "path":  "assets/encounters/event/08-abandoned_camp.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "training_ground"
+                         ],
+        "sourceRect":  {
+                           "x":  858,
+                           "y":  188,
+                           "width":  127,
+                           "height":  121
+                       }
+    },
+    {
+        "id":  "event_night_campfire",
+        "sourceType":  "event",
+        "sourceIndex":  9,
+        "sourceLabel":  "Night Campfire",
+        "path":  "assets/encounters/event/09-night_campfire.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "mysterious_feast"
+                         ],
+        "sourceRect":  {
+                           "x":  988,
+                           "y":  188,
+                           "width":  129,
+                           "height":  121
+                       }
+    },
+    {
+        "id":  "event_suspicious_shadow",
+        "sourceType":  "event",
+        "sourceIndex":  10,
+        "sourceLabel":  "Suspicious Shadow",
+        "path":  "assets/encounters/event/10-suspicious_shadow.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "haunted_pass"
+                         ],
+        "sourceRect":  {
+                           "x":  1120,
+                           "y":  188,
+                           "width":  132,
+                           "height":  121
+                       }
+    },
+    {
+        "id":  "event_merchant_trade",
+        "sourceType":  "event",
+        "sourceIndex":  11,
+        "sourceLabel":  "Merchant Trade",
+        "path":  "assets/encounters/event/11-merchant_trade.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "merchant_haggle"
+                         ],
+        "sourceRect":  {
+                           "x":  1255,
+                           "y":  188,
+                           "width":  138,
+                           "height":  121
+                       }
+    },
+    {
+        "id":  "event_bridge_repair",
+        "sourceType":  "event",
+        "sourceIndex":  12,
+        "sourceLabel":  "Bridge Repair",
+        "path":  "assets/encounters/event/12-bridge_repair.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "collapsed_bridge",
+                             "rope_bridge"
+                         ],
+        "sourceRect":  {
+                           "x":  1396,
+                           "y":  188,
+                           "width":  133,
+                           "height":  121
+                       }
+    },
+    {
+        "id":  "event_collapsed_old_man",
+        "sourceType":  "event",
+        "sourceIndex":  13,
+        "sourceLabel":  "Collapsed Old Man",
+        "path":  "assets/encounters/event/13-collapsed_old_man.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "old_sage"
+                         ],
+        "sourceRect":  {
+                           "x":  726,
+                           "y":  333,
+                           "width":  128,
+                           "height":  114
+                       }
+    },
+    {
+        "id":  "event_forest_spirit",
+        "sourceType":  "event",
+        "sourceIndex":  14,
+        "sourceLabel":  "Forest Spirit",
+        "path":  "assets/encounters/event/14-forest_spirit.png",
+        "provisional":  true,
+        "encounterIds":  [
+
+                         ],
+        "sourceRect":  {
+                           "x":  858,
+                           "y":  333,
+                           "width":  127,
+                           "height":  114
+                       }
+    },
+    {
+        "id":  "event_grimoire",
+        "sourceType":  "event",
+        "sourceIndex":  15,
+        "sourceLabel":  "Grimoire",
+        "path":  "assets/encounters/event/15-grimoire.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "old_library"
+                         ],
+        "sourceRect":  {
+                           "x":  988,
+                           "y":  333,
+                           "width":  129,
+                           "height":  114
+                       }
+    },
+    {
+        "id":  "event_village_festival",
+        "sourceType":  "event",
+        "sourceIndex":  16,
+        "sourceLabel":  "Village Festival",
+        "path":  "assets/encounters/event/16-village_festival.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "public_speech",
+                             "festival_stage"
+                         ],
+        "sourceRect":  {
+                           "x":  1120,
+                           "y":  333,
+                           "width":  132,
+                           "height":  114
+                       }
+    },
+    {
+        "id":  "event_bandit_hideout",
+        "sourceType":  "event",
+        "sourceIndex":  17,
+        "sourceLabel":  "Bandit Hideout",
+        "path":  "assets/encounters/event/17-bandit_hideout.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "fearful_cave"
+                         ],
+        "sourceRect":  {
+                           "x":  1255,
+                           "y":  333,
+                           "width":  138,
+                           "height":  114
+                       }
+    },
+    {
+        "id":  "event_ancient_stele",
+        "sourceType":  "event",
+        "sourceIndex":  18,
+        "sourceLabel":  "Ancient Stele",
+        "path":  "assets/encounters/event/18-ancient_stele.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "riddle_statue"
+                         ],
+        "sourceRect":  {
+                           "x":  1396,
+                           "y":  333,
+                           "width":  133,
+                           "height":  114
+                       }
+    },
+    {
+        "id":  "event_herb_gathering",
+        "sourceType":  "event",
+        "sourceIndex":  19,
+        "sourceLabel":  "Herb Gathering",
+        "path":  "assets/encounters/event/19-herb_gathering.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "herbal_field",
+                             "healing_herbs"
+                         ],
+        "sourceRect":  {
+                           "x":  726,
+                           "y":  472,
+                           "width":  128,
+                           "height":  108
+                       }
+    },
+    {
+        "id":  "event_injured_beastfolk",
+        "sourceType":  "event",
+        "sourceIndex":  20,
+        "sourceLabel":  "Injured Beastfolk",
+        "path":  "assets/encounters/event/20-injured_beastfolk.png",
+        "provisional":  true,
+        "encounterIds":  [
+
+                         ],
+        "sourceRect":  {
+                           "x":  858,
+                           "y":  472,
+                           "width":  127,
+                           "height":  108
+                       }
+    },
+    {
+        "id":  "event_guide_stone",
+        "sourceType":  "event",
+        "sourceIndex":  21,
+        "sourceLabel":  "Guide Stone",
+        "path":  "assets/encounters/event/21-guide_stone.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "stone_lift"
+                         ],
+        "sourceRect":  {
+                           "x":  988,
+                           "y":  472,
+                           "width":  129,
+                           "height":  108
+                       }
+    },
+    {
+        "id":  "event_haunted_mansion",
+        "sourceType":  "event",
+        "sourceIndex":  22,
+        "sourceLabel":  "Haunted Mansion",
+        "path":  "assets/encounters/event/22-haunted_mansion.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "graveyard"
+                         ],
+        "sourceRect":  {
+                           "x":  1120,
+                           "y":  472,
+                           "width":  132,
+                           "height":  108
+                       }
+    },
+    {
+        "id":  "event_bandit_sighting",
+        "sourceType":  "event",
+        "sourceIndex":  23,
+        "sourceLabel":  "Bandit Sighting",
+        "path":  "assets/encounters/event/23-bandit_sighting.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "noble_request"
+                         ],
+        "sourceRect":  {
+                           "x":  1255,
+                           "y":  472,
+                           "width":  138,
+                           "height":  108
+                       }
+    },
+    {
+        "id":  "event_sudden_weather",
+        "sourceType":  "event",
+        "sourceIndex":  24,
+        "sourceLabel":  "Sudden Weather",
+        "path":  "assets/encounters/event/24-sudden_weather.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "cold_rain"
+                         ],
+        "sourceRect":  {
+                           "x":  1396,
+                           "y":  472,
+                           "width":  133,
+                           "height":  108
+                       }
+    },
+    {
+        "id":  "event_scholar_survey",
+        "sourceType":  "event",
+        "sourceIndex":  25,
+        "sourceLabel":  "Scholar Survey",
+        "path":  "assets/encounters/event/25-scholar_survey.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "arcane_exam"
+                         ],
+        "sourceRect":  {
+                           "x":  726,
+                           "y":  604,
+                           "width":  128,
+                           "height":  108
+                       }
+    },
+    {
+        "id":  "event_mysterious_relic",
+        "sourceType":  "event",
+        "sourceIndex":  26,
+        "sourceLabel":  "Mysterious Relic",
+        "path":  "assets/encounters/event/26-mysterious_relic.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "sealed_door"
+                         ],
+        "sourceRect":  {
+                           "x":  858,
+                           "y":  604,
+                           "width":  127,
+                           "height":  108
+                       }
+    },
+    {
+        "id":  "event_river_crossing",
+        "sourceType":  "event",
+        "sourceIndex":  27,
+        "sourceLabel":  "River Crossing",
+        "path":  "assets/encounters/event/27-river_crossing.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "heavy_cart",
+                             "flooded_ruins"
+                         ],
+        "sourceRect":  {
+                           "x":  988,
+                           "y":  604,
+                           "width":  129,
+                           "height":  108
+                       }
+    },
+    {
+        "id":  "event_sky_windmill",
+        "sourceType":  "event",
+        "sourceIndex":  28,
+        "sourceLabel":  "Sky Windmill",
+        "path":  "assets/encounters/event/28-sky_windmill.png",
+        "provisional":  true,
+        "encounterIds":  [
+
+                         ],
+        "sourceRect":  {
+                           "x":  1120,
+                           "y":  604,
+                           "width":  132,
+                           "height":  108
+                       }
+    },
+    {
+        "id":  "event_giant_tree",
+        "sourceType":  "event",
+        "sourceIndex":  29,
+        "sourceLabel":  "Giant Tree",
+        "path":  "assets/encounters/event/29-giant_tree.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "fallen_tree"
+                         ],
+        "sourceRect":  {
+                           "x":  1255,
+                           "y":  604,
+                           "width":  138,
+                           "height":  108
+                       }
+    },
+    {
+        "id":  "event_time_distortion",
+        "sourceType":  "event",
+        "sourceIndex":  30,
+        "sourceLabel":  "Time Distortion",
+        "path":  "assets/encounters/event/30-time_distortion.png",
+        "provisional":  true,
+        "encounterIds":  [
+                             "magic_storm"
+                         ],
+        "sourceRect":  {
+                           "x":  1396,
+                           "y":  604,
+                           "width":  133,
+                           "height":  108
+                       }
+    }
+]

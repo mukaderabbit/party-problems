@@ -1,0 +1,931 @@
+[
+  {
+    "id": "hates_men",
+    "counselingRemovable": true,
+    "name": "男嫌い",
+    "description": "自分以外の男性メンバーが1人でもいると離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_gender_exists",
+      "gender": "male"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "gender"
+    ]
+  },
+  {
+    "id": "hates_women",
+    "counselingRemovable": true,
+    "name": "女嫌い",
+    "description": "自分以外の女性メンバーが1人でもいると離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_gender_exists",
+      "gender": "female"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "gender"
+    ]
+  },
+  {
+    "id": "likes_men",
+    "counselingRemovable": true,
+    "name": "男好き",
+    "description": "自分以外のメンバーの過半数が男性でなくなると離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_members_gender_ratio_below",
+      "gender": "male",
+      "ratio": 0.5
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "gender"
+    ]
+  },
+  {
+    "id": "likes_women",
+    "counselingRemovable": true,
+    "name": "女好き",
+    "description": "自分以外のメンバーの過半数が女性でなくなると離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_members_gender_ratio_below",
+      "gender": "female",
+      "ratio": 0.5
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "gender"
+    ]
+  },
+  {
+    "id": "cowardly",
+    "counselingRemovable": true,
+    "name": "根性無し",
+    "description": "パーティメンバーが1人でも死亡すると離脱する。",
+    "trigger": [
+      "member_died"
+    ],
+    "condition": {
+      "type": "any_member_died"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "death"
+    ]
+  },
+  {
+    "id": "loss_of_confidence",
+    "counselingRemovable": true,
+    "name": "自信喪失",
+    "description": "自分と同じ職業の別メンバーがいると離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "same_job_other_exists"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "job"
+    ]
+  },
+  {
+    "id": "battle_junkie",
+    "counselingRemovable": true,
+    "name": "戦闘狂",
+    "description": "敵から逃げる選択を確定すると離脱する。",
+    "trigger": [
+      "combat_fled"
+    ],
+    "condition": {
+      "type": "always"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "combat"
+    ]
+  },
+  {
+    "id": "pacifist",
+    "counselingRemovable": true,
+    "name": "平和主義",
+    "description": "敵と戦う選択を確定すると離脱する。",
+    "trigger": [
+      "combat_committed"
+    ],
+    "condition": {
+      "type": "always"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "combat"
+    ]
+  },
+  {
+    "id": "loner",
+    "name": "一匹狼",
+    "description": "自分以外のメンバーが1人でもいると離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_count_at_least",
+      "value": 1
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "party_size"
+    ]
+  },
+  {
+    "id": "fair_weather",
+    "counselingRemovable": true,
+    "name": "日和見",
+    "description": "自分以外の誰かが離脱すると離脱する。",
+    "trigger": [
+      "member_left"
+    ],
+    "condition": {
+      "type": "other_member_left"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "chain"
+    ]
+  },
+  {
+    "id": "training",
+    "name": "修行中",
+    "description": "指定された基礎パラメータが設定値以上になると離脱する。",
+    "trigger": [
+      "parameter_changed"
+    ],
+    "condition": {
+      "type": "self_base_parameter_at_least",
+      "parameter": "$generated_parameter",
+      "threshold": "$generated_threshold"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true,
+      "parameters": [
+        "vitality",
+        "strength",
+        "intelligence",
+        "dexterity",
+        "spirit",
+        "charisma"
+      ],
+      "thresholdRule": {
+        "type": "current_plus",
+        "min": 2,
+        "max": 6
+      }
+    },
+    "display": {
+      "nameTemplate": "修行中（{parameterName} {threshold}）"
+    },
+    "tags": [
+      "leave_condition",
+      "parameter"
+    ]
+  },
+  {
+    "id": "temporary_companion",
+    "name": "道連れ",
+    "description": "加入時に2D6+3で残り遭遇数を決め、その遭遇数が経過すると離脱する。",
+    "trigger": [
+      "encounter_advanced"
+    ],
+    "condition": {
+      "type": "remaining_encounters_at_most",
+      "value": 0
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true,
+      "state": {
+        "remainingEncounters": {
+          "diceCount": 2,
+          "diceSides": 6,
+          "flatBonus": 3
+        }
+      }
+    },
+    "display": {
+      "nameTemplate": "道連れ（あと{remainingEncounters}遭遇）"
+    },
+    "tags": [
+      "leave_condition",
+      "timer"
+    ]
+  },
+  {
+    "id": "balanced_jobs",
+    "counselingRemovable": true,
+    "name": "バランス好き",
+    "description": "パーティ内で職業が重複すると離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "any_job_duplicate"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "job"
+    ]
+  },
+  {
+    "id": "job_unifier",
+    "counselingRemovable": true,
+    "name": "統一主義",
+    "description": "パーティ内の職業が統一されていないと離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "party_jobs_not_all_same"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "job"
+    ]
+  },
+  {
+    "id": "likes_job_warrior",
+    "counselingRemovable": true,
+    "name": "戦士好き",
+    "description": "自分以外に戦士が1人もいないと離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_job_missing",
+      "jobId": "warrior"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "job",
+      "job_preference"
+    ]
+  },
+  {
+    "id": "likes_job_mage",
+    "counselingRemovable": true,
+    "name": "魔術師好き",
+    "description": "自分以外に魔術師が1人もいないと離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_job_missing",
+      "jobId": "mage"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "job",
+      "job_preference"
+    ]
+  },
+  {
+    "id": "likes_job_priest",
+    "counselingRemovable": true,
+    "name": "僧侶好き",
+    "description": "自分以外に僧侶が1人もいないと離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_job_missing",
+      "jobId": "priest"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "job",
+      "job_preference"
+    ]
+  },
+  {
+    "id": "likes_job_rogue",
+    "counselingRemovable": true,
+    "name": "盗賊好き",
+    "description": "自分以外に盗賊が1人もいないと離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_job_missing",
+      "jobId": "rogue"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "job",
+      "job_preference"
+    ]
+  },
+  {
+    "id": "likes_job_ranger",
+    "counselingRemovable": true,
+    "name": "狩人好き",
+    "description": "自分以外に狩人が1人もいないと離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_job_missing",
+      "jobId": "ranger"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "job",
+      "job_preference"
+    ]
+  },
+  {
+    "id": "likes_job_bard",
+    "counselingRemovable": true,
+    "name": "吟遊詩人好き",
+    "description": "自分以外に吟遊詩人が1人もいないと離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_job_missing",
+      "jobId": "bard"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "job",
+      "job_preference"
+    ]
+  },
+  {
+    "id": "goldfish_vitality",
+    "name": "金魚の糞",
+    "description": "加入時に対象を1人ロックし、その人物が死亡・離脱すると離脱する。",
+    "trigger": [
+      "tracked_member_died",
+      "tracked_member_left"
+    ],
+    "condition": {
+      "type": "tracked_member_unavailable",
+      "stateKey": "followTargetCharacterId"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true,
+      "requires_other_member": true,
+      "targetLock": {
+        "type": "highest_effective_parameter_other_member",
+        "parameter": "vitality",
+        "tieBreak": "random"
+      }
+    },
+    "display": {
+      "nameTemplate": "金魚の糞（{followTargetCharacterName}）",
+      "hideGeneratedParameter": true
+    },
+    "tags": [
+      "leave_condition",
+      "relationship",
+      "goldfish"
+    ]
+  },
+  {
+    "id": "goldfish_strength",
+    "name": "金魚の糞",
+    "description": "加入時に対象を1人ロックし、その人物が死亡・離脱すると離脱する。",
+    "trigger": [
+      "tracked_member_died",
+      "tracked_member_left"
+    ],
+    "condition": {
+      "type": "tracked_member_unavailable",
+      "stateKey": "followTargetCharacterId"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true,
+      "requires_other_member": true,
+      "targetLock": {
+        "type": "highest_effective_parameter_other_member",
+        "parameter": "strength",
+        "tieBreak": "random"
+      }
+    },
+    "display": {
+      "nameTemplate": "金魚の糞（{followTargetCharacterName}）",
+      "hideGeneratedParameter": true
+    },
+    "tags": [
+      "leave_condition",
+      "relationship",
+      "goldfish"
+    ]
+  },
+  {
+    "id": "goldfish_intelligence",
+    "name": "金魚の糞",
+    "description": "加入時に対象を1人ロックし、その人物が死亡・離脱すると離脱する。",
+    "trigger": [
+      "tracked_member_died",
+      "tracked_member_left"
+    ],
+    "condition": {
+      "type": "tracked_member_unavailable",
+      "stateKey": "followTargetCharacterId"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true,
+      "requires_other_member": true,
+      "targetLock": {
+        "type": "highest_effective_parameter_other_member",
+        "parameter": "intelligence",
+        "tieBreak": "random"
+      }
+    },
+    "display": {
+      "nameTemplate": "金魚の糞（{followTargetCharacterName}）",
+      "hideGeneratedParameter": true
+    },
+    "tags": [
+      "leave_condition",
+      "relationship",
+      "goldfish"
+    ]
+  },
+  {
+    "id": "goldfish_dexterity",
+    "name": "金魚の糞",
+    "description": "加入時に対象を1人ロックし、その人物が死亡・離脱すると離脱する。",
+    "trigger": [
+      "tracked_member_died",
+      "tracked_member_left"
+    ],
+    "condition": {
+      "type": "tracked_member_unavailable",
+      "stateKey": "followTargetCharacterId"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true,
+      "requires_other_member": true,
+      "targetLock": {
+        "type": "highest_effective_parameter_other_member",
+        "parameter": "dexterity",
+        "tieBreak": "random"
+      }
+    },
+    "display": {
+      "nameTemplate": "金魚の糞（{followTargetCharacterName}）",
+      "hideGeneratedParameter": true
+    },
+    "tags": [
+      "leave_condition",
+      "relationship",
+      "goldfish"
+    ]
+  },
+  {
+    "id": "goldfish_spirit",
+    "name": "金魚の糞",
+    "description": "加入時に対象を1人ロックし、その人物が死亡・離脱すると離脱する。",
+    "trigger": [
+      "tracked_member_died",
+      "tracked_member_left"
+    ],
+    "condition": {
+      "type": "tracked_member_unavailable",
+      "stateKey": "followTargetCharacterId"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true,
+      "requires_other_member": true,
+      "targetLock": {
+        "type": "highest_effective_parameter_other_member",
+        "parameter": "spirit",
+        "tieBreak": "random"
+      }
+    },
+    "display": {
+      "nameTemplate": "金魚の糞（{followTargetCharacterName}）",
+      "hideGeneratedParameter": true
+    },
+    "tags": [
+      "leave_condition",
+      "relationship",
+      "goldfish"
+    ]
+  },
+  {
+    "id": "goldfish_charisma",
+    "name": "金魚の糞",
+    "description": "加入時に対象を1人ロックし、その人物が死亡・離脱すると離脱する。",
+    "trigger": [
+      "tracked_member_died",
+      "tracked_member_left"
+    ],
+    "condition": {
+      "type": "tracked_member_unavailable",
+      "stateKey": "followTargetCharacterId"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true,
+      "requires_other_member": true,
+      "targetLock": {
+        "type": "highest_effective_parameter_other_member",
+        "parameter": "charisma",
+        "tieBreak": "random"
+      }
+    },
+    "display": {
+      "nameTemplate": "金魚の糞（{followTargetCharacterName}）",
+      "hideGeneratedParameter": true
+    },
+    "tags": [
+      "leave_condition",
+      "relationship",
+      "goldfish"
+    ]
+  },
+  {
+    "id": "likes_demihuman",
+    "counselingRemovable": true,
+    "name": "亜人好き",
+    "description": "自分以外に亜人が1人もいないと離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_species_tag_missing",
+      "speciesTag": "demihuman"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "species",
+      "species_preference"
+    ]
+  },
+  {
+    "id": "hates_demihuman",
+    "counselingRemovable": true,
+    "name": "亜人嫌い",
+    "description": "自分以外に亜人が1人でもいると離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_species_tag_exists",
+      "speciesTag": "demihuman"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "species",
+      "species_preference"
+    ]
+  },
+  {
+    "id": "likes_species_human",
+    "counselingRemovable": true,
+    "name": "人間好き",
+    "description": "自分以外に人間が1人もいないと離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_species_missing",
+      "speciesId": "human"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "species",
+      "species_preference"
+    ]
+  },
+  {
+    "id": "hates_species_human",
+    "counselingRemovable": true,
+    "name": "人間嫌い",
+    "description": "自分以外に人間が1人でもいると離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_species_exists",
+      "speciesId": "human"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "species",
+      "species_preference"
+    ]
+  },
+  {
+    "id": "likes_species_elf",
+    "counselingRemovable": true,
+    "name": "エルフ好き",
+    "description": "自分以外にエルフが1人もいないと離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_species_missing",
+      "speciesId": "elf"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "species",
+      "species_preference"
+    ]
+  },
+  {
+    "id": "hates_species_elf",
+    "counselingRemovable": true,
+    "name": "エルフ嫌い",
+    "description": "自分以外にエルフが1人でもいると離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_species_exists",
+      "speciesId": "elf"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "species",
+      "species_preference"
+    ]
+  },
+  {
+    "id": "likes_species_dwarf",
+    "counselingRemovable": true,
+    "name": "ドワーフ好き",
+    "description": "自分以外にドワーフが1人もいないと離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_species_missing",
+      "speciesId": "dwarf"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "species",
+      "species_preference"
+    ]
+  },
+  {
+    "id": "hates_species_dwarf",
+    "counselingRemovable": true,
+    "name": "ドワーフ嫌い",
+    "description": "自分以外にドワーフが1人でもいると離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_species_exists",
+      "speciesId": "dwarf"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "species",
+      "species_preference"
+    ]
+  },
+  {
+    "id": "likes_species_beastfolk",
+    "counselingRemovable": true,
+    "name": "獣人好き",
+    "description": "自分以外に獣人が1人もいないと離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_species_missing",
+      "speciesId": "beastfolk"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "species",
+      "species_preference"
+    ]
+  },
+  {
+    "id": "hates_species_beastfolk",
+    "counselingRemovable": true,
+    "name": "獣人嫌い",
+    "description": "自分以外に獣人が1人でもいると離脱する。",
+    "trigger": [
+      "party_changed"
+    ],
+    "condition": {
+      "type": "other_member_species_exists",
+      "speciesId": "beastfolk"
+    },
+    "effect": {
+      "type": "leave_party"
+    },
+    "generation": {
+      "must_be_valid_on_join": true
+    },
+    "tags": [
+      "leave_condition",
+      "species",
+      "species_preference"
+    ]
+  }
+]

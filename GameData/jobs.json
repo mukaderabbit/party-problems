@@ -1,0 +1,148 @@
+[
+  {
+    "id": "warrior",
+    "name": "戦士",
+    "primaryParameter": "strength",
+    "ability": {
+      "type": "non_combat_hp_damage_reduction",
+      "name": "不屈",
+      "description": "戦闘以外で受けるHP減少を半減する。",
+      "divisor": 2
+    },
+    "multipliers": {
+      "vitality": 1.4,
+      "strength": 1.5,
+      "intelligence": 0.6,
+      "dexterity": 0.9,
+      "spirit": 1.0,
+      "charisma": 0.8
+    },
+    "tags": [
+      "frontline",
+      "physical"
+    ]
+  },
+  {
+    "id": "mage",
+    "name": "魔術師",
+    "primaryParameter": "intelligence",
+    "ability": {
+      "type": "encounter_parameter_assist",
+      "name": "魔力補助",
+      "description": "実効知力10ごとにEncounter評価値を1増やす。",
+      "parameter": "intelligence",
+      "divisor": 10
+    },
+    "multipliers": {
+      "vitality": 0.7,
+      "strength": 0.5,
+      "intelligence": 1.8,
+      "dexterity": 0.9,
+      "spirit": 1.2,
+      "charisma": 0.9
+    },
+    "tags": [
+      "magic",
+      "backline"
+    ]
+  },
+  {
+    "id": "priest",
+    "name": "僧侶",
+    "primaryParameter": "spirit",
+    "ability": {
+      "type": "encounter_end_healing",
+      "name": "祈り",
+      "description": "Encounter後、最大HPからの欠損が最も大きい生存者を実効精神の半分だけ回復する。",
+      "parameter": "spirit",
+      "ratio": 0.5,
+      "target": "highest_hp_missing_injured",
+      "rounding": "floor"
+    },
+    "multipliers": {
+      "vitality": 1.0,
+      "strength": 0.7,
+      "intelligence": 1.1,
+      "dexterity": 0.8,
+      "spirit": 1.7,
+      "charisma": 1.2
+    },
+    "tags": [
+      "support",
+      "healing"
+    ]
+  },
+  {
+    "id": "rogue",
+    "name": "盗賊",
+    "primaryParameter": "dexterity",
+    "ability": {
+      "type": "encounter_end_gold",
+      "name": "稼業",
+      "description": "Encounter確定ごとに実効器用の半分のGoldを得る。",
+      "parameter": "dexterity",
+      "ratio": 0.5,
+      "rounding": "floor"
+    },
+    "multipliers": {
+      "vitality": 0.9,
+      "strength": 0.9,
+      "intelligence": 1.0,
+      "dexterity": 1.7,
+      "spirit": 0.8,
+      "charisma": 1.1
+    },
+    "tags": [
+      "utility",
+      "physical"
+    ]
+  },
+  {
+    "id": "ranger",
+    "name": "狩人",
+    "primaryParameter": "dexterity",
+    "ability": {
+      "type": "enemy_gold_efficiency",
+      "name": "追跡術",
+      "description": "敵の基本Gold報酬を増やし、通常逃走時のGold損失とHPダメージを抑える。",
+      "victoryBonusPerMember": 0.2,
+      "fleeDivisorPerMember": 1
+    },
+    "multipliers": {
+      "vitality": 1.2,
+      "strength": 1.2,
+      "intelligence": 0.9,
+      "dexterity": 1.3,
+      "spirit": 1.0,
+      "charisma": 0.8
+    },
+    "tags": [
+      "versatile",
+      "survival",
+      "physical"
+    ]
+  },
+  {
+    "id": "bard",
+    "name": "吟遊詩人",
+    "primaryParameter": "charisma",
+    "ability": {
+      "type": "target_roll_advantage",
+      "name": "先読みの歌",
+      "description": "要求値D3を1人につき1回追加で振り、最小値を採用する。",
+      "extraRollsPerMember": 1
+    },
+    "multipliers": {
+      "vitality": 0.8,
+      "strength": 0.7,
+      "intelligence": 1.1,
+      "dexterity": 1.2,
+      "spirit": 1.1,
+      "charisma": 1.8
+    },
+    "tags": [
+      "support",
+      "social"
+    ]
+  }
+]

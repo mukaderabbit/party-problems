@@ -1,0 +1,2315 @@
+[
+  {
+    "id": "fallen_tree",
+    "name": "倒木",
+    "kind": "event",
+    "description": "街道を塞ぐ巨大な倒木を片付ける。",
+    "evaluation": {
+      "parameter": "strength",
+      "aggregation": "sum",
+      "target": 45
+    },
+    "accept": {
+      "label": "片付ける",
+      "reward": {
+        "gold": 25,
+        "base_parameter_all": {
+          "strength": 1
+        },
+        "perCharacterRoll": {
+          "chance": 0.6666666667
+        }
+      },
+      "baseCost": {
+        "hp_all": 5
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "迂回する",
+      "effects": {
+        "gold": -3
+      }
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "warrior"
+        },
+        "reward": {
+          "gold": 8
+        },
+        "label": "戦士が力仕事を手伝った"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "dwarf"
+        },
+        "reward": {
+          "gold": 8
+        },
+        "label": "ドワーフが良質な木材を見つけた"
+      }
+    ]
+  },
+  {
+    "id": "ancient_shrine",
+    "name": "古代の祭壇",
+    "kind": "event",
+    "description": "祭壇の力を受け入れる。",
+    "evaluation": {
+      "parameter": "spirit",
+      "aggregation": "max",
+      "target": 18
+    },
+    "accept": {
+      "label": "祈る",
+      "reward": {
+        "base_parameter_all": {
+          "spirit": 2
+        },
+        "perCharacterRoll": {
+          "chance": 0.6666666667
+        }
+      },
+      "baseCost": {
+        "base_parameter_all": {
+          "vitality": -1
+        }
+      },
+      "costScaling": "none"
+    },
+    "reject": {
+      "label": "無視する",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "priest"
+        },
+        "targetEffects": [
+          {
+            "target": {
+              "type": "all_with_job",
+              "jobId": "priest"
+            },
+            "baseParameters": {
+              "spirit": 1
+            }
+          }
+        ],
+        "label": "僧侶が儀式を整えた"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "elf"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "エルフが古い祭祀の価値を見抜いた"
+      }
+    ]
+  },
+  {
+    "id": "merchant_haggle",
+    "name": "強気な商人",
+    "kind": "event",
+    "description": "値切り交渉を仕掛ける。",
+    "evaluation": {
+      "parameter": "charisma",
+      "aggregation": "max",
+      "target": 20
+    },
+    "accept": {
+      "label": "交渉する",
+      "reward": {
+        "gold": 35
+      },
+      "baseCost": {
+        "gold": 12
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "立ち去る",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "bard"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "吟遊詩人が商人を丸め込んだ"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "human"
+        },
+        "reward": {
+          "gold": 5
+        },
+        "label": "人間の商習慣が役立った"
+      }
+    ]
+  },
+  {
+    "id": "collapsed_bridge",
+    "name": "崩れた橋",
+    "kind": "event",
+    "description": "危険な橋を渡って近道する。",
+    "evaluation": {
+      "parameter": "dexterity",
+      "aggregation": "min",
+      "target": 9
+    },
+    "accept": {
+      "label": "渡る",
+      "reward": {
+        "gold": 40
+      },
+      "baseCost": {
+        "hp_all": 6
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "遠回りする",
+      "effects": {
+        "gold": -4
+      }
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "rogue"
+        },
+        "reward": {
+          "gold": 8
+        },
+        "label": "盗賊が安全な足場を見つけた"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "beastfolk"
+        },
+        "reward": {
+          "gold": 8
+        },
+        "label": "獣人が安全な踏み場を見つけた"
+      }
+    ]
+  },
+  {
+    "id": "old_library",
+    "name": "廃図書館",
+    "kind": "event",
+    "description": "崩れかけた図書館から知識を回収する。",
+    "evaluation": {
+      "parameter": "intelligence",
+      "aggregation": "sum",
+      "target": 50
+    },
+    "accept": {
+      "label": "調べる",
+      "reward": {
+        "base_parameter_all": {
+          "intelligence": 2
+        },
+        "perCharacterRoll": {
+          "chance": 0.6666666667
+        }
+      },
+      "baseCost": {
+        "hp_all": 5
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "無視する",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "mage"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "intelligence": 1
+          }
+        },
+        "label": "魔術師が追加の知識を読み解いた"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "elf"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "エルフが古文書の価値を見抜いた"
+      }
+    ]
+  },
+  {
+    "id": "poison_marsh",
+    "name": "毒沼",
+    "kind": "event",
+    "description": "希少な薬草のため毒沼へ入る。",
+    "evaluation": {
+      "parameter": "vitality",
+      "aggregation": "min",
+      "target": 10
+    },
+    "accept": {
+      "label": "入る",
+      "reward": {
+        "gold": 50,
+        "base_parameter_all": {
+          "vitality": 1
+        }
+      },
+      "baseCost": {
+        "hp_all": 9
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "避ける",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "ranger"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "狩人が希少な薬草を見つけた"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "beastfolk"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "vitality": 1
+          }
+        },
+        "label": "獣人が毒沼の薬草を見つけた"
+      }
+    ]
+  },
+  {
+    "id": "public_speech",
+    "name": "町の演説会",
+    "kind": "event",
+    "description": "群衆の前で演説して支持を集める。",
+    "evaluation": {
+      "parameter": "charisma",
+      "aggregation": "sum",
+      "target": 45
+    },
+    "accept": {
+      "label": "演説する",
+      "reward": {
+        "gold": 30,
+        "base_parameter_all": {
+          "charisma": 1
+        },
+        "perCharacterRoll": {
+          "chance": 0.6666666667
+        }
+      },
+      "baseCost": {
+        "base_parameter_all": {
+          "spirit": -1
+        }
+      },
+      "costScaling": "none"
+    },
+    "reject": {
+      "label": "無視する",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "bard"
+        },
+        "reward": {
+          "gold": 12
+        },
+        "label": "吟遊詩人が群衆を盛り上げた"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "human"
+        },
+        "reward": {
+          "gold": 5
+        },
+        "label": "人間社会での受けが良かった"
+      }
+    ]
+  },
+  {
+    "id": "haunted_pass",
+    "name": "呪われた峠",
+    "kind": "event",
+    "description": "恐怖を押し切って近道する。",
+    "evaluation": {
+      "parameter": "spirit",
+      "aggregation": "min",
+      "target": 11
+    },
+    "accept": {
+      "label": "進む",
+      "reward": {
+        "gold": 45,
+        "base_parameter_all": {
+          "spirit": 1
+        }
+      },
+      "baseCost": {
+        "hp_all": 7
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "引き返す",
+      "effects": {
+        "gold": -5
+      }
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "priest"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "spirit": 1
+          }
+        },
+        "label": "僧侶が恐怖を和らげた"
+      }
+    ]
+  },
+  {
+    "id": "heavy_cart",
+    "name": "ぬかるみの荷車",
+    "kind": "event",
+    "description": "立ち往生した荷車を押し出す。",
+    "evaluation": {
+      "parameter": "strength",
+      "aggregation": "sum",
+      "target": 48
+    },
+    "accept": {
+      "label": "手伝う",
+      "reward": {
+        "gold": 28,
+        "base_parameter_all": {
+          "strength": 1
+        }
+      },
+      "baseCost": {
+        "hp_all": 5
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "立ち去る",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "warrior"
+        },
+        "reward": {
+          "gold": 8
+        },
+        "label": "戦士が荷車を押し上げた"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "dwarf"
+        },
+        "reward": {
+          "gold": 8
+        },
+        "label": "ドワーフが荷車を修理した"
+      }
+    ]
+  },
+  {
+    "id": "locked_chest",
+    "name": "頑丈な宝箱",
+    "kind": "event",
+    "description": "複雑な錠前をこじ開ける。",
+    "evaluation": {
+      "parameter": "dexterity",
+      "aggregation": "max",
+      "target": 20
+    },
+    "accept": {
+      "label": "開ける",
+      "reward": {
+        "gold": 55
+      },
+      "baseCost": {
+        "hp_all": 3
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "諦める",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "rogue"
+        },
+        "reward": {
+          "gold": 12
+        },
+        "label": "盗賊が隠し金を見つけた"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "dwarf"
+        },
+        "reward": {
+          "gold": 8
+        },
+        "label": "ドワーフが金具の価値を見抜いた"
+      }
+    ]
+  },
+  {
+    "id": "riddle_statue",
+    "name": "謎かけの石像",
+    "kind": "event",
+    "description": "古い謎かけに答える。",
+    "evaluation": {
+      "parameter": "intelligence",
+      "aggregation": "max",
+      "target": 19
+    },
+    "accept": {
+      "label": "答える",
+      "reward": {
+        "gold": 35,
+        "base_parameter_all": {
+          "intelligence": 1
+        }
+      },
+      "baseCost": {
+        "base_parameter_all": {
+          "spirit": -1
+        }
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "無視する",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "mage"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "intelligence": 1
+          }
+        },
+        "label": "魔術師が碑文を読み解いた"
+      }
+    ]
+  },
+  {
+    "id": "village_dispute",
+    "name": "村人同士の争い",
+    "kind": "event",
+    "description": "揉め事の仲裁を試みる。",
+    "evaluation": {
+      "parameter": "charisma",
+      "aggregation": "sum",
+      "target": 48
+    },
+    "accept": {
+      "label": "仲裁する",
+      "reward": {
+        "gold": 30,
+        "base_parameter_all": {
+          "charisma": 1
+        }
+      },
+      "baseCost": {
+        "base_parameter_all": {
+          "spirit": -1
+        }
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "関わらない",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "bard"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "吟遊詩人が場を収めた"
+      }
+    ]
+  },
+  {
+    "id": "cold_rain",
+    "name": "冷たい豪雨",
+    "kind": "event",
+    "description": "近道を強行して雨の中を進む。",
+    "evaluation": {
+      "parameter": "vitality",
+      "aggregation": "min",
+      "target": 12
+    },
+    "accept": {
+      "label": "進む",
+      "reward": {
+        "gold": 35
+      },
+      "baseCost": {
+        "hp_all": 7,
+        "base_parameter_all": {
+          "dexterity": -1
+        },
+        "perCharacterRoll": {
+          "chance": 0.5
+        }
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "雨宿りする",
+      "effects": {
+        "gold": -3
+      }
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "ranger"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "vitality": 1
+          }
+        },
+        "label": "狩人が安全な進路を見つけた"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "beastfolk"
+        },
+        "reward": {
+          "gold": 8
+        },
+        "label": "獣人が雨天向けの獲物を見つけた"
+      }
+    ]
+  },
+  {
+    "id": "sealed_door",
+    "name": "封印された扉",
+    "kind": "event",
+    "description": "魔術的な封印を解析して扉を開く。",
+    "evaluation": {
+      "parameter": "intelligence",
+      "aggregation": "sum",
+      "target": 58
+    },
+    "accept": {
+      "label": "解析する",
+      "reward": {
+        "gold": 60,
+        "base_parameter_all": {
+          "intelligence": 1
+        }
+      },
+      "baseCost": {
+        "hp_all": 6
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "立ち去る",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "mage"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "intelligence": 1
+          }
+        },
+        "label": "魔術師が封印の副産物を回収した"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "elf"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "エルフが古い魔術痕跡を回収した"
+      }
+    ]
+  },
+  {
+    "id": "fearful_cave",
+    "name": "呻き声の洞窟",
+    "kind": "event",
+    "description": "恐怖を押し切って洞窟を探索する。",
+    "evaluation": {
+      "parameter": "spirit",
+      "aggregation": "min",
+      "target": 12
+    },
+    "accept": {
+      "label": "探索する",
+      "reward": {
+        "gold": 65,
+        "base_parameter_all": {
+          "spirit": 1
+        },
+        "perCharacterRoll": {
+          "chance": 0.6666666667
+        }
+      },
+      "baseCost": {
+        "hp_all": 8
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "避ける",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "priest"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "spirit": 1
+          }
+        },
+        "label": "僧侶が残留思念を鎮めた"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "dwarf"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "ドワーフが鉱脈を見つけた"
+      }
+    ]
+  },
+  {
+    "id": "rope_bridge",
+    "name": "古い吊り橋",
+    "kind": "event",
+    "description": "崩れかけた吊り橋を渡る。",
+    "evaluation": {
+      "parameter": "dexterity",
+      "aggregation": "min",
+      "target": 10
+    },
+    "accept": {
+      "label": "渡る",
+      "reward": {
+        "gold": 42
+      },
+      "baseCost": {
+        "hp_all": 6
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "迂回する",
+      "effects": {
+        "gold": -4
+      }
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "rogue"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "盗賊が落とし物を回収した"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "beastfolk"
+        },
+        "reward": {
+          "gold": 8
+        },
+        "label": "獣人が対岸の採取物を見つけた"
+      }
+    ]
+  },
+  {
+    "id": "festival_stage",
+    "name": "祭りの舞台",
+    "kind": "event",
+    "description": "即興で舞台に立ち観客を沸かせる。",
+    "evaluation": {
+      "parameter": "charisma",
+      "aggregation": "max",
+      "target": 21
+    },
+    "accept": {
+      "label": "出演する",
+      "reward": {
+        "gold": 45,
+        "base_parameter_all": {
+          "charisma": 1
+        }
+      },
+      "baseCost": {
+        "base_parameter_all": {
+          "spirit": -1
+        }
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "断る",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "bard"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "charisma": 1
+          }
+        },
+        "label": "吟遊詩人が観客を沸かせた"
+      }
+    ]
+  },
+  {
+    "id": "training_ground",
+    "name": "放棄された訓練場",
+    "kind": "event",
+    "description": "古い訓練設備で鍛える。",
+    "evaluation": {
+      "parameter": "strength",
+      "aggregation": "max",
+      "target": 20
+    },
+    "accept": {
+      "label": "鍛える",
+      "reward": {
+        "base_parameter_all": {
+          "strength": 2
+        },
+        "perCharacterRoll": {
+          "chance": 0.6666666667
+        }
+      },
+      "baseCost": {
+        "hp_all": 7
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "通り過ぎる",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "warrior"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "strength": 1
+          }
+        },
+        "label": "戦士が訓練法を共有した"
+      },
+      {
+        "condition": {
+          "type": "trait_present",
+          "traitId": "battle_junkie"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "strength": 1
+          }
+        },
+        "label": "戦闘狂が追加訓練を始めた"
+      }
+    ]
+  },
+  {
+    "id": "herbal_field",
+    "name": "薬草の群生地",
+    "kind": "event",
+    "description": "危険な斜面で薬草を採取する。",
+    "evaluation": {
+      "parameter": "dexterity",
+      "aggregation": "sum",
+      "target": 52
+    },
+    "accept": {
+      "label": "採取する",
+      "reward": {
+        "gold": 45,
+        "base_parameter_all": {
+          "vitality": 1
+        },
+        "perCharacterRoll": {
+          "chance": 0.6666666667
+        }
+      },
+      "baseCost": {
+        "hp_all": 6
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "見送る",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "ranger"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "vitality": 1
+          }
+        },
+        "label": "狩人が薬効の高い草を見分けた"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "elf"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "エルフが希少植物を見つけた"
+      }
+    ]
+  },
+  {
+    "id": "old_sage",
+    "name": "偏屈な賢者",
+    "kind": "event",
+    "description": "賢者の難解な問答に付き合う。",
+    "evaluation": {
+      "parameter": "intelligence",
+      "aggregation": "max",
+      "target": 22
+    },
+    "accept": {
+      "label": "話を聞く",
+      "reward": {
+        "base_parameter_all": {
+          "intelligence": 2
+        }
+      },
+      "baseCost": {
+        "base_parameter_all": {
+          "charisma": -1
+        }
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "立ち去る",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "mage"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "intelligence": 1
+          }
+        },
+        "label": "魔術師が賢者の話を理解した"
+      }
+    ]
+  },
+  {
+    "id": "graveyard",
+    "name": "古戦場の墓地",
+    "kind": "event",
+    "description": "慰霊を行い残留思念を鎮める。",
+    "evaluation": {
+      "parameter": "spirit",
+      "aggregation": "sum",
+      "target": 55
+    },
+    "accept": {
+      "label": "慰霊する",
+      "reward": {
+        "base_parameter_all": {
+          "spirit": 2
+        }
+      },
+      "baseCost": {
+        "hp_all": 5
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "無視する",
+      "effects": {
+        "base_parameter_all": {
+          "spirit": -1
+        }
+      }
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "priest"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "spirit": 1
+          }
+        },
+        "label": "僧侶が慰霊を深めた"
+      },
+      {
+        "condition": {
+          "type": "trait_present",
+          "traitId": "pacifist"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "平和主義者の丁寧な慰霊が感謝された"
+      }
+    ]
+  },
+  {
+    "id": "crowded_market",
+    "name": "混雑した市場",
+    "kind": "event",
+    "description": "人混みの中で掘り出し物を探す。",
+    "evaluation": {
+      "parameter": "dexterity",
+      "aggregation": "max",
+      "target": 18
+    },
+    "accept": {
+      "label": "探す",
+      "reward": {
+        "gold": 40
+      },
+      "baseCost": {
+        "gold": 10
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "立ち去る",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "rogue"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "盗賊が掘り出し物を見つけた"
+      },
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "bard"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "吟遊詩人が値切りに成功した"
+      }
+    ]
+  },
+  {
+    "id": "noble_request",
+    "name": "貴族の頼み",
+    "kind": "event",
+    "description": "面倒な頼みを引き受けて報酬を狙う。",
+    "evaluation": {
+      "parameter": "charisma",
+      "aggregation": "max",
+      "target": 20
+    },
+    "accept": {
+      "label": "引き受ける",
+      "reward": {
+        "gold": 70
+      },
+      "baseCost": {
+        "hp_all": 8
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "断る",
+      "effects": {
+        "base_parameter_all": {
+          "charisma": -1
+        }
+      }
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "bard"
+        },
+        "reward": {
+          "gold": 15
+        },
+        "label": "吟遊詩人が追加報酬を引き出した"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "human"
+        },
+        "reward": {
+          "gold": 8
+        },
+        "label": "人間の礼法が追加報酬につながった"
+      }
+    ]
+  },
+  {
+    "id": "magic_storm",
+    "name": "魔力嵐",
+    "kind": "event",
+    "description": "魔力嵐の中心を突っ切って魔力を吸収する。",
+    "evaluation": {
+      "parameter": "intelligence",
+      "aggregation": "min",
+      "target": 11
+    },
+    "accept": {
+      "label": "突っ切る",
+      "reward": {
+        "base_parameter_all": {
+          "intelligence": 2
+        },
+        "perCharacterRoll": {
+          "chance": 0.6666666667
+        }
+      },
+      "baseCost": {
+        "hp_all": 9,
+        "base_parameter_all": {
+          "spirit": -1
+        },
+        "perCharacterRoll": {
+          "chance": 0.5
+        }
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "迂回する",
+      "effects": {
+        "gold": -5
+      }
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "mage"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "intelligence": 1
+          }
+        },
+        "label": "魔術師が魔力を余分に回収した"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "elf"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "intelligence": 1
+          }
+        },
+        "label": "エルフが魔力を余分に取り込んだ"
+      }
+    ]
+  },
+  {
+    "id": "pilgrims",
+    "name": "巡礼者の一団",
+    "kind": "event",
+    "description": "巡礼者を護衛して山道を進む。",
+    "evaluation": {
+      "parameter": "spirit",
+      "aggregation": "sum",
+      "target": 50
+    },
+    "accept": {
+      "label": "護衛する",
+      "reward": {
+        "gold": 50,
+        "base_parameter_all": {
+          "spirit": 1
+        }
+      },
+      "baseCost": {
+        "hp_all": 6
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "断る",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "priest"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "spirit": 1
+          }
+        },
+        "label": "僧侶が巡礼者を励ました"
+      },
+      {
+        "condition": {
+          "type": "trait_present",
+          "traitId": "pacifist"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "平和主義者が巡礼者を安心させた"
+      }
+    ]
+  },
+  {
+    "id": "boulder_slope",
+    "name": "落石の斜面",
+    "kind": "event",
+    "description": "落石を避けながら近道を進む。",
+    "evaluation": {
+      "parameter": "dexterity",
+      "aggregation": "min",
+      "target": 12
+    },
+    "accept": {
+      "label": "進む",
+      "reward": {
+        "gold": 48
+      },
+      "baseCost": {
+        "hp_all": 8
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "迂回する",
+      "effects": {
+        "gold": -4
+      }
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "ranger"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "狩人が近道の採取物を見つけた"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "beastfolk"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "獣人が斜面の近道を見つけた"
+      }
+    ]
+  },
+  {
+    "id": "flooded_ruins",
+    "name": "水没遺跡",
+    "kind": "event",
+    "description": "水没した遺跡から遺物を回収する。",
+    "evaluation": {
+      "parameter": "vitality",
+      "aggregation": "sum",
+      "target": 60
+    },
+    "accept": {
+      "label": "潜る",
+      "reward": {
+        "gold": 75
+      },
+      "baseCost": {
+        "hp_all": 11
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "諦める",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "rogue"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "盗賊が隠された遺物を見つけた"
+      }
+    ]
+  },
+  {
+    "id": "mysterious_feast",
+    "name": "怪しい宴",
+    "kind": "event",
+    "description": "正体不明の一団の宴に参加する。",
+    "evaluation": {
+      "parameter": "charisma",
+      "aggregation": "sum",
+      "target": 55
+    },
+    "accept": {
+      "label": "参加する",
+      "reward": {
+        "gold": 35,
+        "base_parameter_all": {
+          "charisma": 2
+        }
+      },
+      "baseCost": {
+        "base_parameter_all": {
+          "spirit": -1
+        }
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "断る",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "bard"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "charisma": 1
+          }
+        },
+        "label": "吟遊詩人が宴を盛り上げた"
+      },
+      {
+        "condition": {
+          "type": "trait_present",
+          "traitId": "likes_demihuman"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "亜人好きが宴の客と意気投合した"
+      }
+    ]
+  },
+  {
+    "id": "stone_lift",
+    "name": "地下の昇降機",
+    "kind": "event",
+    "description": "壊れた昇降機を人力で動かす。",
+    "evaluation": {
+      "parameter": "strength",
+      "aggregation": "sum",
+      "target": 62
+    },
+    "accept": {
+      "label": "動かす",
+      "reward": {
+        "gold": 58
+      },
+      "baseCost": {
+        "hp_all": 9
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "階段を使う",
+      "effects": {
+        "gold": -5
+      }
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "warrior"
+        },
+        "reward": {
+          "gold": 8
+        },
+        "label": "戦士が昇降機を効率よく動かした"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "dwarf"
+        },
+        "reward": {
+          "gold": 15
+        },
+        "label": "ドワーフが機構を修復した"
+      }
+    ]
+  },
+  {
+    "id": "arcane_exam",
+    "name": "魔術師ギルドの試験",
+    "kind": "event",
+    "description": "即席の魔術試験を受ける。",
+    "evaluation": {
+      "parameter": "intelligence",
+      "aggregation": "count_at_least",
+      "target": 3,
+      "threshold": 15
+    },
+    "accept": {
+      "label": "受ける",
+      "reward": {
+        "gold": 50,
+        "base_parameter_all": {
+          "intelligence": 1
+        }
+      },
+      "baseCost": {
+        "hp_all": 5
+      },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "辞退する",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "mage"
+        },
+        "reward": {
+          "base_parameter_all": {
+            "intelligence": 1
+          }
+        },
+        "label": "魔術師が追加課題を解いた"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "elf"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "エルフの知識が評価された"
+      }
+    ]
+  },
+  {
+    "id": "roadside_inn",
+    "name": "街道の宿屋",
+    "kind": "event",
+    "description": "宿代を払い、全員で十分な休息を取る。",
+    "evaluation": {
+      "parameter": "charisma",
+      "aggregation": "max",
+      "target": 20
+    },
+    "accept": {
+      "label": "泊まる",
+      "reward": {
+        "hp_all_percent_max": 0.4
+      },
+      "baseCost": {
+        "gold": 60
+      },
+      "costScaling": "none"
+    },
+    "reject": {
+      "label": "通り過ぎる",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "bard"
+        },
+        "reward": {
+          "gold": 10
+        },
+        "label": "吟遊詩人が宿主を丸め込んだ"
+      },
+      {
+        "condition": {
+          "type": "species_present",
+          "speciesId": "human"
+        },
+        "reward": {
+          "gold": 5
+        },
+        "label": "人間の商習慣で宿代を値切った"
+      }
+    ],
+    "stateVariants": [
+      {
+        "id": "party_full_hp",
+        "condition": {
+          "type": "party_full_hp"
+        },
+        "overrides": {
+          "description": "全員健康なため、宿の食堂で旅人と情報交換する。",
+          "accept": {
+            "label": "交流する",
+            "reward": {
+              "gold": 15
+            },
+            "baseCost": {},
+            "costScaling": "none"
+          },
+          "bonusRewards": [
+            {
+              "condition": {
+                "type": "job_present",
+                "jobId": "bard"
+              },
+              "reward": {
+                "gold": 10
+              },
+              "label": "吟遊詩人が旅の話を売り込んだ"
+            },
+            {
+              "condition": {
+                "type": "species_present",
+                "speciesId": "human"
+              },
+              "reward": {
+                "gold": 5
+              },
+              "label": "人間の商習慣が情報交換に役立った"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "healing_herbs",
+    "name": "癒やしの薬草",
+    "kind": "event",
+    "description": "道端に生えた薬草を摘み、その場で傷を手当てする。",
+    "evaluation": {
+      "parameter": "dexterity",
+      "aggregation": "max",
+      "target": 18
+    },
+    "accept": {
+      "label": "採取する",
+      "reward": {
+        "hp_all": 20
+      },
+      "baseCost": {},
+      "costScaling": "none"
+    },
+    "reject": {
+      "label": "見送る",
+      "effects": {}
+    },
+    "bonusRewards": [
+      {
+        "condition": {
+          "type": "job_present",
+          "jobId": "ranger"
+        },
+        "reward": {
+          "hp_all": 10
+        },
+        "label": "狩人が薬効の高い株を選んだ"
+      }
+    ],
+    "stateVariants": [
+      {
+        "id": "party_full_hp",
+        "condition": {
+          "type": "party_full_hp"
+        },
+        "overrides": {
+          "description": "傷の手当ては不要なので、価値の高い薬草を選んで持ち帰る。",
+          "accept": {
+            "label": "採取する",
+            "reward": {
+              "gold": 25
+            },
+            "baseCost": {},
+            "costScaling": "none"
+          },
+          "bonusRewards": [
+            {
+              "condition": {
+                "type": "job_present",
+                "jobId": "ranger"
+              },
+              "reward": {
+                "gold": 10
+              },
+              "label": "狩人が希少な薬草を選んだ"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "special_training_warrior",
+    "name": "戦士の特訓",
+    "kind": "event",
+    "minStage": 2,
+    "requiredJobId": "warrior",
+    "description": "戦士だけが過酷な筋力鍛錬に挑む。",
+    "evaluation": { "parameter": "strength", "aggregation": "max", "target": 18 },
+    "accept": {
+      "label": "特訓する",
+      "reward": {},
+      "baseCost": {},
+      "costScaling": "none",
+      "targetEffects": [
+        {
+          "target": { "type": "all_with_job", "jobId": "warrior" },
+          "baseParameters": { "strength": 1 },
+          "hp": -8
+        }
+      ]
+    },
+    "reject": { "label": "見送る", "effects": {} }
+  },
+  {
+    "id": "special_training_mage",
+    "name": "魔術師の特訓",
+    "kind": "event",
+    "minStage": 2,
+    "requiredJobId": "mage",
+    "description": "魔術師だけが魔力制御の反復訓練に挑む。",
+    "evaluation": { "parameter": "intelligence", "aggregation": "max", "target": 18 },
+    "accept": {
+      "label": "特訓する",
+      "reward": {},
+      "baseCost": {},
+      "costScaling": "none",
+      "targetEffects": [
+        {
+          "target": { "type": "all_with_job", "jobId": "mage" },
+          "baseParameters": { "intelligence": 1 },
+          "hp": -8
+        }
+      ]
+    },
+    "reject": { "label": "見送る", "effects": {} }
+  },
+  {
+    "id": "special_training_priest",
+    "name": "僧侶の特訓",
+    "kind": "event",
+    "minStage": 2,
+    "requiredJobId": "priest",
+    "description": "僧侶だけが厳しい精神修養に挑む。",
+    "evaluation": { "parameter": "spirit", "aggregation": "max", "target": 18 },
+    "accept": {
+      "label": "特訓する",
+      "reward": {},
+      "baseCost": {},
+      "costScaling": "none",
+      "targetEffects": [
+        {
+          "target": { "type": "all_with_job", "jobId": "priest" },
+          "baseParameters": { "spirit": 1 },
+          "hp": -8
+        }
+      ]
+    },
+    "reject": { "label": "見送る", "effects": {} }
+  },
+  {
+    "id": "special_training_rogue",
+    "name": "盗賊の特訓",
+    "kind": "event",
+    "minStage": 2,
+    "requiredJobId": "rogue",
+    "description": "盗賊だけが精密な手技の訓練に挑む。",
+    "evaluation": { "parameter": "dexterity", "aggregation": "max", "target": 18 },
+    "accept": {
+      "label": "特訓する",
+      "reward": {},
+      "baseCost": {},
+      "costScaling": "none",
+      "targetEffects": [
+        {
+          "target": { "type": "all_with_job", "jobId": "rogue" },
+          "baseParameters": { "dexterity": 1 },
+          "hp": -8
+        }
+      ]
+    },
+    "reject": { "label": "見送る", "effects": {} }
+  },
+  {
+    "id": "special_training_ranger",
+    "name": "狩人の特訓",
+    "kind": "event",
+    "minStage": 2,
+    "requiredJobId": "ranger",
+    "description": "狩人だけが追跡と射撃の訓練に挑む。",
+    "evaluation": { "parameter": "dexterity", "aggregation": "max", "target": 18 },
+    "accept": {
+      "label": "特訓する",
+      "reward": {},
+      "baseCost": {},
+      "costScaling": "none",
+      "targetEffects": [
+        {
+          "target": { "type": "all_with_job", "jobId": "ranger" },
+          "baseParameters": { "dexterity": 1 },
+          "hp": -8
+        }
+      ]
+    },
+    "reject": { "label": "見送る", "effects": {} }
+  },
+  {
+    "id": "special_training_bard",
+    "name": "吟遊詩人の特訓",
+    "kind": "event",
+    "minStage": 2,
+    "requiredJobId": "bard",
+    "description": "吟遊詩人だけが人を惹きつける表現を磨く。",
+    "evaluation": { "parameter": "charisma", "aggregation": "max", "target": 18 },
+    "accept": {
+      "label": "特訓する",
+      "reward": {},
+      "baseCost": {},
+      "costScaling": "none",
+      "targetEffects": [
+        {
+          "target": { "type": "all_with_job", "jobId": "bard" },
+          "baseParameters": { "charisma": 1 },
+          "hp": -8
+        }
+      ]
+    },
+    "reject": { "label": "見送る", "effects": {} }
+  },
+  {
+    "id": "warrior_contest",
+    "name": "腕試し大会",
+    "kind": "event",
+    "minStage": 2,
+    "requiredJobId": "warrior",
+    "description": "戦士たちが賞金付きの武術大会へ参加する。",
+    "evaluation": { "parameter": "strength", "aggregation": "max", "target": 20 },
+    "accept": {
+      "label": "参加する",
+      "reward": {},
+      "baseCost": {},
+      "costScaling": "none",
+      "targetEffects": [
+        {
+          "target": { "type": "all_with_job", "jobId": "warrior" },
+          "baseParameters": { "strength": 1 },
+          "hp": -12
+        }
+      ]
+    },
+    "reject": { "label": "参加しない", "effects": {} },
+    "bonusRewards": [
+      {
+        "condition": { "type": "job_present", "jobId": "warrior" },
+        "reward": { "gold": 45 },
+        "label": "戦士が大会賞金を獲得した"
+      }
+    ]
+  },
+  {
+    "id": "rogue_noble_collection",
+    "name": "悪徳貴族からの徴収",
+    "kind": "event",
+    "minStage": 2,
+    "requiredJobId": "rogue",
+    "description": "盗賊たちが悪徳貴族の隠し金庫へ忍び込む。",
+    "evaluation": { "parameter": "dexterity", "aggregation": "max", "target": 21 },
+    "accept": {
+      "label": "徴収する",
+      "reward": {},
+      "baseCost": {},
+      "costScaling": "none",
+      "targetEffects": [
+        {
+          "target": { "type": "all_with_job", "jobId": "rogue" },
+          "baseParameters": { "dexterity": 1 },
+          "hp": -15
+        }
+      ]
+    },
+    "reject": { "label": "関わらない", "effects": {} },
+    "bonusRewards": [
+      {
+        "condition": { "type": "job_present", "jobId": "rogue" },
+        "reward": { "gold": 80 },
+        "label": "盗賊が隠し財産を徴収した"
+      }
+    ]
+  },
+  {
+    "id": "wild_rabbit_hunt",
+    "name": "野兎の狩猟",
+    "kind": "event",
+    "minStage": 2,
+    "requiredJobId": "ranger",
+    "description": "狩人たちが野兎を追い、食料と経験を得る。",
+    "evaluation": { "parameter": "dexterity", "aggregation": "max", "target": 18 },
+    "accept": {
+      "label": "狩る",
+      "reward": {},
+      "baseCost": {},
+      "costScaling": "none",
+      "targetEffects": [
+        {
+          "target": { "type": "all_with_job", "jobId": "ranger" },
+          "baseParameters": { "dexterity": 1 }
+        }
+      ]
+    },
+    "reject": { "label": "見送る", "effects": {} },
+    "bonusRewards": [
+      {
+        "condition": { "type": "job_present", "jobId": "ranger" },
+        "reward": { "hp_all": 12 },
+        "label": "狩人が食料を確保した"
+      }
+    ]
+  },
+  {
+    "id": "personal_equipment_upgrade",
+    "name": "装備更新",
+    "titleTemplate": "{targetName}の装備を更新する",
+    "kind": "event",
+    "minStage": 3,
+    "descriptionTemplate": "{targetName}に適した上等な装備が売られている。",
+    "targetSelector": { "type": "random" },
+    "evaluation": { "parameter": "charisma", "aggregation": "max", "target": 20 },
+    "accept": {
+      "label": "購入する",
+      "reward": {},
+      "baseCost": { "gold": 100 },
+      "costScaling": "none",
+      "targetEffects": [
+        { "target": { "type": "target_character" }, "primaryParameter": 2 }
+      ]
+    },
+    "reject": { "label": "見送る", "effects": {} }
+  },
+  {
+    "id": "personal_rest",
+    "name": "個人休憩",
+    "titleTemplate": "{targetName}の休憩",
+    "kind": "event",
+    "minStage": 3,
+    "descriptionTemplate": "最も消耗している{targetName}を優先して休ませるか決める。",
+    "targetSelector": { "type": "lowest_hp_ratio" },
+    "evaluation": { "parameter": "spirit", "aggregation": "max", "target": 18 },
+    "accept": {
+      "label": "休ませる",
+      "reward": {},
+      "baseCost": {},
+      "costScaling": "none",
+      "targetEffects": [
+        { "target": { "type": "target_character" }, "hp": 50 },
+        { "target": { "type": "non_target_party" }, "hp": -10 }
+      ]
+    },
+    "reject": { "label": "先を急ぐ", "effects": {} }
+  },
+  {
+    "id": "personal_confession",
+    "name": "打ち明け話",
+    "titleTemplate": "{targetName}の打ち明け話",
+    "kind": "event",
+    "minStage": 3,
+    "descriptionTemplate": "{targetName}が胸の内を話したがっている。",
+    "targetSelector": { "type": "random" },
+    "evaluation": { "parameter": "charisma", "aggregation": "max", "target": 18 },
+    "accept": {
+      "label": "話を聞く",
+      "reward": {},
+      "baseCost": { "gold": 20 },
+      "costScaling": "none",
+      "targetEffects": [
+        { "target": { "type": "target_character" }, "baseParameters": { "charisma": 2 } }
+      ]
+    },
+    "reject": { "label": "今は聞かない", "effects": {} }
+  },
+  {
+    "id": "personal_counseling",
+    "name": "カウンセリング",
+    "titleTemplate": "{targetName}のカウンセリング",
+    "kind": "event",
+    "minStage": 3,
+    "descriptionTemplate": "精神が最も不安定な{targetName}にどう向き合うか決める。",
+    "targetSelector": { "type": "lowest_parameter", "parameter": "spirit" },
+    "evaluation": { "parameter": "spirit", "aggregation": "min", "target": 16 },
+    "accept": {
+      "label": "付き合う",
+      "reward": {},
+      "baseCost": {},
+      "costScaling": "none",
+      "targetEffects": [
+        { "target": { "type": "target_character" }, "baseParameters": { "spirit": 2 } },
+        { "target": { "type": "non_target_party" }, "baseParameters": { "spirit": -1 } }
+      ]
+    },
+    "reject": {
+      "label": "断る",
+      "effects": {},
+      "targetEffects": [
+        { "target": { "type": "target_character" }, "baseParameters": { "spirit": -3 } }
+      ]
+    },
+    "bonusRewards": [
+      {
+        "condition": { "type": "job_present", "jobId": "priest" },
+        "targetEffects": [
+          { "target": { "type": "all_with_job", "jobId": "priest" }, "baseParameters": { "spirit": 1 } }
+        ],
+        "label": "僧侶が心の負担を支えた"
+      },
+      {
+        "condition": { "type": "job_present", "jobId": "bard" },
+        "reward": { "gold": 15 },
+        "label": "吟遊詩人が場を和ませた"
+      }
+    ]
+  },
+  {
+    "id": "personal_found_weapon",
+    "name": "拾った武器",
+    "titleTemplate": "{targetName}が拾った武器を要求している",
+    "kind": "event",
+    "minStage": 3,
+    "descriptionTemplate": "{targetName}が拾った武器を自分に渡してほしいと求めている。",
+    "targetSelector": { "type": "random" },
+    "evaluation": { "parameter": "dexterity", "aggregation": "max", "target": 20 },
+    "accept": {
+      "label": "渡す",
+      "reward": {},
+      "baseCost": {},
+      "costScaling": "none",
+      "targetEffects": [
+        { "target": { "type": "target_character" }, "primaryParameter": 2 }
+      ]
+    },
+    "reject": { "label": "断る", "effects": { "gold": 80 } }
+  },
+  {
+    "id": "collapsed_orphanage",
+    "name": "崩れた孤児院",
+    "kind": "event",
+    "minStage": 4,
+    "description": "子どもたちから、崩れた建物の修繕を手伝ってほしいと頼まれた。",
+    "evaluation": { "parameter": "strength", "aggregation": "sum", "target": 65 },
+    "accept": {
+      "label": "修繕を手伝う",
+      "reward": {},
+      "baseCost": { "gold": 200 },
+      "costScaling": "none"
+    },
+    "reject": { "label": "断る", "effects": {} },
+    "chain": {
+      "id": "orphanage_chain",
+      "followUpEncounterId": "orphanage_thanks",
+      "delayRoll": { "diceCount": 2, "diceSides": 6, "flatBonus": 0 }
+    }
+  },
+  {
+    "id": "orphanage_thanks",
+    "name": "孤児院からのお礼",
+    "kind": "event",
+    "minStage": 4,
+    "scheduledOnly": true,
+    "description": "修繕された孤児院の人々が、集めた謝礼と物資を届けてくれた。",
+    "evaluation": { "parameter": "spirit", "aggregation": "sum", "target": 60 },
+    "accept": {
+      "label": "受け取る",
+      "reward": { "gold": 350, "hp_all": 20, "base_parameter_all": { "spirit": 1 } },
+      "baseCost": {},
+      "costScaling": "none"
+    },
+    "reject": { "label": "辞退する", "effects": {} }
+  },
+  {
+    "id": "injured_merchant",
+    "name": "負傷した商人",
+    "kind": "event",
+    "minStage": 4,
+    "description": "負傷した商人から、治療と護送を頼まれた。",
+    "evaluation": { "parameter": "vitality", "aggregation": "sum", "target": 65 },
+    "accept": {
+      "label": "助ける",
+      "reward": {},
+      "baseCost": { "gold": 80 },
+      "costScaling": "none"
+    },
+    "reject": { "label": "断る", "effects": {} },
+    "chain": {
+      "id": "merchant_chain",
+      "followUpEncounterId": "merchant_reunion",
+      "delayRoll": { "diceCount": 2, "diceSides": 6, "flatBonus": 0 }
+    }
+  },
+  {
+    "id": "merchant_reunion",
+    "name": "商人との再会",
+    "kind": "event",
+    "minStage": 4,
+    "scheduledOnly": true,
+    "description": "助けた商人が、約束の報酬と治療薬を持って戻ってきた。",
+    "evaluation": { "parameter": "charisma", "aggregation": "max", "target": 25 },
+    "accept": {
+      "label": "受け取る",
+      "reward": { "gold": 220, "hp_all": 15 },
+      "baseCost": {},
+      "costScaling": "none"
+    },
+    "reject": { "label": "辞退する", "effects": {} }
+  },
+  {
+    "id": "ruined_farmland",
+    "name": "荒れた農地",
+    "kind": "event",
+    "minStage": 4,
+    "description": "農民たちから、荒れ果てた畑の再生を手伝ってほしいと頼まれた。",
+    "evaluation": { "parameter": "vitality", "aggregation": "sum", "target": 70 },
+    "accept": {
+      "label": "手伝う",
+      "reward": {},
+      "baseCost": { "hp_all": 12 },
+      "costScaling": "none"
+    },
+    "reject": { "label": "断る", "effects": {} },
+    "chain": {
+      "id": "farmland_chain",
+      "followUpEncounterId": "bountiful_harvest",
+      "delayRoll": { "diceCount": 2, "diceSides": 6, "flatBonus": 0 }
+    }
+  },
+  {
+    "id": "bountiful_harvest",
+    "name": "豊作",
+    "kind": "event",
+    "minStage": 4,
+    "scheduledOnly": true,
+    "description": "再生した農地が豊かな実りを迎え、農民たちが分け前を届けてくれた。",
+    "evaluation": { "parameter": "vitality", "aggregation": "sum", "target": 65 },
+    "accept": {
+      "label": "受け取る",
+      "reward": { "gold": 100, "hp_all": 25, "base_parameter_all": { "vitality": 1 } },
+      "baseCost": {},
+      "costScaling": "none"
+    },
+    "reject": { "label": "辞退する", "effects": {} }
+  },
+  {
+    "id": "rookie_training_request",
+    "name": "駆け出し冒険者の訓練",
+    "kind": "event",
+    "minStage": 4,
+    "description": "駆け出し冒険者から、実戦的な訓練を引き受けてほしいと頼まれた。",
+    "evaluation": { "parameter": "strength", "aggregation": "max", "target": 25 },
+    "accept": {
+      "label": "訓練を引き受ける",
+      "reward": {},
+      "baseCost": { "hp_all": 10 },
+      "costScaling": "none"
+    },
+    "reject": { "label": "断る", "effects": {} },
+    "chain": {
+      "id": "rookie_chain",
+      "followUpEncounterId": "grown_adventurer",
+      "delayRoll": { "diceCount": 2, "diceSides": 6, "flatBonus": 0 },
+      "generatedRecruit": { "baseParameterBonus": 3 }
+    }
+  },
+  {
+    "id": "grown_adventurer",
+    "name": "成長した冒険者",
+    "kind": "event",
+    "minStage": 4,
+    "scheduledOnly": true,
+    "scheduledRecruit": true,
+    "description": "訓練を終えた冒険者が、強くなって仲間入りを申し出た。",
+    "evaluation": { "parameter": "charisma", "aggregation": "max", "target": 20 },
+    "accept": { "label": "迎える", "reward": {}, "baseCost": {}, "costScaling": "none" },
+    "reject": { "label": "断る", "effects": {} }
+  },
+  {
+    "id": "suspicious_research_investment",
+    "name": "怪しい研究への出資",
+    "kind": "event",
+    "minStage": 4,
+    "description": "研究者から、成果を約束する代わりに多額の出資を求められた。",
+    "evaluation": { "parameter": "intelligence", "aggregation": "max", "target": 25 },
+    "accept": {
+      "label": "出資する",
+      "reward": {},
+      "baseCost": { "gold": 250 },
+      "costScaling": "none"
+    },
+    "reject": { "label": "断る", "effects": {} },
+    "chain": {
+      "id": "research_chain",
+      "followUpEncounterId": "research_results",
+      "delayRoll": { "diceCount": 2, "diceSides": 6, "flatBonus": 0 }
+    }
+  },
+  {
+    "id": "research_results",
+    "name": "研究成果",
+    "kind": "event",
+    "minStage": 4,
+    "scheduledOnly": true,
+    "description": "出資した研究が完成し、パーティ向けの強化法として還元された。",
+    "evaluation": { "parameter": "intelligence", "aggregation": "sum", "target": 70 },
+    "accept": {
+      "label": "成果を受け入れる",
+      "reward": { "base_parameter_all": { "intelligence": 2, "spirit": 1 } },
+      "baseCost": {},
+      "costScaling": "none"
+    },
+    "reject": { "label": "拒否する", "effects": {} }
+  },
+  {
+    "id": "friendly_monster_hunt",
+    "name": "友好モンスター討伐",
+    "kind": "event",
+    "minStage": 5,
+    "description": "この地域で人を襲っていない魔物の討伐依頼が出ている。",
+    "evaluation": { "parameter": "strength", "aggregation": "max", "target": 25 },
+    "targetSelector": { "type": "highest_parameter", "parameter": "strength" },
+    "accept": {
+      "label": "討伐する",
+      "reward": { "gold": 150 },
+      "baseCost": {},
+      "costScaling": "none",
+      "targetEffects": [
+        {
+          "target": { "type": "target_character" },
+          "traitChanges": [
+            { "type": "add", "traitId": "battle_junkie" }
+          ]
+        }
+      ]
+    },
+    "reject": {
+      "label": "見逃す",
+      "effects": { "base_parameter_all": { "charisma": -1 } }
+    },
+    "chain": {
+      "id": "friendly_monster_revenge_chain",
+      "followUpEncounterId": "monster_companion_revenge",
+      "delayRoll": { "diceCount": 2, "diceSides": 6, "flatBonus": 0 }
+    }
+  },
+  {
+    "id": "monster_companion_revenge",
+    "name": "仲間モンスターの報復",
+    "kind": "enemy",
+    "minStage": 5,
+    "scheduledOnly": true,
+    "description": "討たれた魔物の仲間が、復讐のためパーティを追ってきた。",
+    "evaluation": { "parameter": "strength", "aggregation": "sum", "target": 85 },
+    "accept": {
+      "label": "戦う",
+      "reward": { "gold": 220 },
+      "baseCost": { "hp_all": 26 },
+      "costScaling": "inverse_ratio"
+    },
+    "reject": {
+      "label": "逃げる",
+      "effects": { "gold": -24 }
+    },
+    "retreatHpDamage": 18
+  },
+  {
+    "id": "hatred_protection",
+    "name": "仲間をかばう",
+    "kind": "event",
+    "minStage": 5,
+    "titleTemplate": "{protectorName}が{protectedName}をかばう",
+    "descriptionTemplate": "{protectorName}が危険を引き受け、{protectedName}の嫌悪を解こうとしている。",
+    "relationshipSelector": { "type": "hatred_protection_pair" },
+    "evaluation": { "parameter": "spirit", "aggregation": "max", "target": 25 },
+    "accept": {
+      "label": "任せる",
+      "reward": {},
+      "baseCost": {},
+      "costScaling": "none",
+      "targetEffects": [
+        { "target": { "type": "protector_character" }, "hp": -25 },
+        {
+          "target": { "type": "protected_character" },
+          "traitChanges": [
+            { "type": "remove", "traitIdField": "removeTraitId" }
+          ]
+        }
+      ]
+    },
+    "reject": {
+      "label": "止める",
+      "effects": {},
+      "targetEffects": [
+        { "target": { "type": "protected_character" }, "hp": -15 }
+      ]
+    }
+  },
+  {
+    "id": "stage5_counseling",
+    "name": "カウンセリング",
+    "kind": "event",
+    "minStage": 5,
+    "titleTemplate": "{targetName}のカウンセリング",
+    "descriptionTemplate": "{targetName}は「{targetTraitName}」と向き合う機会を得た。",
+    "targetSelector": { "type": "counseling_removable_trait" },
+    "traitSelector": { "type": "counseling_removable" },
+    "evaluation": { "parameter": "charisma", "aggregation": "max", "target": 25 },
+    "accept": {
+      "label": "受ける",
+      "reward": {},
+      "baseCost": { "gold": 150 },
+      "costScaling": "none",
+      "targetEffects": [
+        {
+          "target": { "type": "target_character" },
+          "traitChanges": [
+            { "type": "remove", "traitIdField": "targetTraitId" }
+          ]
+        }
+      ]
+    },
+    "reject": { "label": "断る", "effects": {} }
+  }
+]
